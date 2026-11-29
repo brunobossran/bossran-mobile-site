@@ -34,7 +34,7 @@
    "date": "2026-11-13",
    "new_players": 655,
    "players": 2574,
-   "new_characters": 1147
+   "new_characters": 1146
   },
   {
    "date": "2026-11-14",
@@ -64,7 +64,7 @@
    "date": "2026-11-18",
    "new_players": 806,
    "players": 3515,
-   "new_characters": 1226
+   "new_characters": 1225
   },
   {
    "date": "2026-11-19",
@@ -88,7 +88,7 @@
    "date": "2026-11-22",
    "new_players": 702,
    "players": 4152,
-   "new_characters": 1257
+   "new_characters": 1256
   },
   {
    "date": "2026-11-23",
@@ -100,13 +100,13 @@
    "date": "2026-11-24",
    "new_players": 859,
    "players": 4988,
-   "new_characters": 1494
+   "new_characters": 1493
   },
   {
    "date": "2026-11-25",
    "new_players": 871,
    "players": 5227,
-   "new_characters": 1581
+   "new_characters": 1579
   },
   {
    "date": "2026-11-26",
@@ -118,61 +118,61 @@
    "date": "2026-11-27",
    "new_players": 626,
    "players": 5065,
-   "new_characters": 1229
+   "new_characters": 1228
   },
   {
    "date": "2026-11-28",
    "new_players": 521,
    "players": 5066,
-   "new_characters": 1156
+   "new_characters": 1155
   }
  ],
  "classes": [
   {
    "name": "Extreme",
-   "count": 9242
+   "count": 9258
   },
   {
    "name": "Gunner",
-   "count": 4778
+   "count": 4788
   },
   {
    "name": "Archer",
-   "count": 4275
+   "count": 4282
   },
   {
    "name": "Swordsman",
-   "count": 3969
+   "count": 3975
   },
   {
    "name": "Brawler",
-   "count": 3327
+   "count": 3336
   },
   {
    "name": "Shaman",
-   "count": 1769
+   "count": 1776
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 12473
+   "count": 12489
   },
   {
    "name": "Mystic Peak",
-   "count": 8186
+   "count": 8198
   },
   {
    "name": "Phoenix",
-   "count": 6701
+   "count": 6728
   }
  ],
- "updated": "2026-11-29T17:20:08+08:00",
- "testers": 16518,
- "characters": 27360,
+ "updated": "2026-11-29T18:20:09+08:00",
+ "testers": 16555,
+ "characters": 27415,
  "today": {
   "date": "2026-11-29",
-  "new_players": 340,
-  "players": 4137
+  "new_players": 377,
+  "players": 4303
  }
 }
