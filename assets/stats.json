@@ -22,7 +22,7 @@
    "date": "2026-11-11",
    "new_players": 603,
    "players": 1965,
-   "new_characters": 930
+   "new_characters": 929
   },
   {
    "date": "2026-11-12",
@@ -34,7 +34,7 @@
    "date": "2026-11-13",
    "new_players": 655,
    "players": 2574,
-   "new_characters": 1148
+   "new_characters": 1147
   },
   {
    "date": "2026-11-14",
@@ -46,13 +46,13 @@
    "date": "2026-11-15",
    "new_players": 932,
    "players": 3511,
-   "new_characters": 1545
+   "new_characters": 1544
   },
   {
    "date": "2026-11-16",
    "new_players": 903,
    "players": 3635,
-   "new_characters": 1526
+   "new_characters": 1525
   },
   {
    "date": "2026-11-17",
@@ -64,7 +64,7 @@
    "date": "2026-11-18",
    "new_players": 806,
    "players": 3515,
-   "new_characters": 1227
+   "new_characters": 1226
   },
   {
    "date": "2026-11-19",
@@ -112,13 +112,13 @@
    "date": "2026-11-26",
    "new_players": 762,
    "players": 5202,
-   "new_characters": 1483
+   "new_characters": 1482
   },
   {
    "date": "2026-11-27",
    "new_players": 626,
    "players": 5065,
-   "new_characters": 1231
+   "new_characters": 1230
   },
   {
    "date": "2026-11-28",
@@ -130,49 +130,49 @@
  "classes": [
   {
    "name": "Extreme",
-   "count": 9208
+   "count": 9221
   },
   {
    "name": "Gunner",
-   "count": 4752
+   "count": 4761
   },
   {
    "name": "Archer",
-   "count": 4244
+   "count": 4257
   },
   {
    "name": "Swordsman",
-   "count": 3942
+   "count": 3953
   },
   {
    "name": "Brawler",
-   "count": 3298
+   "count": 3305
   },
   {
    "name": "Shaman",
-   "count": 1754
+   "count": 1761
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 12398
+   "count": 12424
   },
   {
    "name": "Mystic Peak",
-   "count": 8142
+   "count": 8166
   },
   {
    "name": "Phoenix",
-   "count": 6658
+   "count": 6668
   }
  ],
- "updated": "2026-11-29T14:20:08+08:00",
- "testers": 16449,
- "characters": 27198,
+ "updated": "2026-11-29T15:20:09+08:00",
+ "testers": 16478,
+ "characters": 27258,
  "today": {
   "date": "2026-11-29",
-  "new_players": 271,
-  "players": 3691
+  "new_players": 300,
+  "players": 3856
  }
 }
