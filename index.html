@@ -369,7 +369,7 @@ footer nav {gap:8px 20px}
           <h1 class="display">Be the boss <span>on mobile.</span></h1>
       <div id="test" class="hero-actions">
         <nav id="signup" aria-label="Player sign-in and downloads">
-          <a class="btn" href="https://accounts-mobile.bossran.net/create-account">Sign in</a>
+          <a class="btn" href="https://accounts-mobile.bossran.net/login">Sign in with Apple or Google</a>
           <a class="store-link" href="#play-beta" aria-label="Google Play installation instructions"><img width="564" height="168" src="assets/badge-googleplay.png" alt="Get it on Google Play"></a>
           <a class="store-link" href="https://testflight.apple.com/join/b6cz2WRG" aria-label="Download for iPhone or iPad through TestFlight"><img width="120" height="40" src="assets/badge-appstore.svg" alt=""></a>
           <a class="apk-download" href="https://downloads.bossran.net/android/alpha/download.html">
@@ -482,34 +482,37 @@ footer nav {gap:8px 20px}
     <div class="wrap">
       <h2 class="display" id="faq-title">Player help</h2>
       <div class="faq" id="game-accounts">
+        <details><summary>How do I open my account panel?</summary>
+          <p><a href="https://accounts-mobile.bossran.net/login">Sign in</a> with the same Apple or Google account you use in BossRan to see your characters and EP.</p>
+        </details>
         <details id="create-game-account"><summary>Create a game account</summary>
           <p>For new players who want to make their first BossRan login.</p>
           <ol>
-            <li>Choose <strong>Sign in</strong>, then select your sign-in method on the account page.</li>
+            <li>Choose <strong>Create a game account</strong>, then continue with Google.</li>
             <li>Choose your game username and a password, then enter the password again.</li>
             <li>Tap <strong>Save game login</strong> and wait for the success message.</li>
             <li>Return to BossRan, choose <strong>Log in with username</strong>, and use the username and password you just saved.</li>
           </ol>
           <p>If that Google account already owns a BossRan account, you keep the same account.</p>
-          <a class="btn" href="https://accounts-mobile.bossran.net/create-account">Sign in</a>
+          <a class="btn" href="https://accounts-mobile.bossran.net/create-account">Create a game account</a>
         </details>
-<details id="recover-game-account"><summary>Recover a Google-linked account</summary>
-          <p>For returning players who used Google in the game and need to set or change their game password.</p>
+<details id="recover-game-account"><summary>Recover an Apple- or Google-linked account</summary>
+          <p>Use the account you originally played with to change your game password or reset your PIN.</p>
           <ol>
             <li>Open the <strong>Recover game login</strong> link below.</li>
-            <li>Sign in with the <strong>original Google account you used in BossRan</strong>.</li>
-            <li>Keep your existing game username, or choose one if you never had one. For your first password, fill in the setup form and tap <strong>Save game login</strong>. Already have a password? Choose <strong>Change game password</strong>, enter your new password twice, and tap <strong>Save new password</strong>.</li>
+            <li>Sign in with the <strong>original Apple or Google account you used in BossRan</strong>.</li>
+            <li>Keep your existing game username, or choose one if you never had one. For your first password, Google players can use <strong>Save game login</strong> here. Apple players can set it in the game under <strong>Character select → Account</strong>. Already have a password? Choose <strong>Change game password</strong>, enter your new password twice, and tap <strong>Save new password</strong>.</li>
             <li>Return to BossRan and choose <strong>Log in with username</strong>. Your original account, characters, items and balances stay with you.</li>
           </ol>
-          <p>You do not need your old password after verifying your original Google account. If verification has expired, sign in with Google again. Recovery will not create a replacement account if you choose the wrong Google account.</p>
+          <p>You can change your password after verifying your original sign-in. If verification expires, sign in again. Recovery will not create a replacement account if you choose the wrong Google account.</p>
           <a class="btn btn-ghost" href="https://accounts-mobile.bossran.net/recover">Recover game login</a>
         </details>
         <details><summary>Game username and password requirements</summary>
         <p><strong>New username:</strong> 4–12 characters. Start with a letter; use letters, numbers or an underscore.</p>
-        <p><strong>Username over 12 characters?</strong> Use the recovery link above and verify your original Google account. You can choose a shorter username once and set a new password. Tap <strong>Save corrected game login</strong>, then use your new login in the game. Your account, characters, items and balances stay the same.</p>
+        <p><strong>Username over 12 characters?</strong> Use the recovery link above and verify your original sign-in. You can choose a shorter username once and set a new password. Tap <strong>Save corrected game login</strong>, then use your new login in the game. Your account, characters, items and balances stay the same.</p>
         <p><strong>Password:</strong> 8–12 lowercase letters and numbers only. No capitals, spaces or special characters. Use a game password, not your Google password.</p>
         <p><strong>After saving:</strong> saved game sign-ins on your phones expire. Use your game username and new password the next time you log in.</p>
-        <p>Cannot access your original Google account? <a href="mailto:support@bossran.net">Contact support</a>.</p>
+        <p>Cannot access your original sign-in? <a href="mailto:support@bossran.net">Contact support</a>.</p>
       </details>
         <details><summary>Do I need an email invite?</summary><p>You can join yourself. On Android, <a href="#android-beta">download the APK or join through Google Play</a>. On iPhone or iPad, install TestFlight, then open the <a href="https://testflight.apple.com/join/b6cz2WRG">BossRAN Mobile invitation</a> on that device. If TestFlight shows “Ready To Test,” return to this page in Safari and tap the invitation again. If the “Redeem Code” box is open, tap Cancel first. When BossRAN Mobile appears in TestFlight, tap Accept, then Install.</p></details>
         <details><summary>Google Play opens a blank panel or says I’m ineligible. What do I do?</summary><p>Close the panel and tap your Play Store profile picture to check the full email address. Select the account you used for the tester group or invitation, then reopen step 2 and choose the same account. Or <a href="#direct-apk">install the direct APK</a> without tester signup.</p></details>
