@@ -34,7 +34,7 @@
    "date": "2026-11-13",
    "new_players": 655,
    "players": 2574,
-   "new_characters": 1135
+   "new_characters": 1134
   },
   {
    "date": "2026-11-14",
@@ -106,43 +106,49 @@
    "date": "2026-11-25",
    "new_players": 871,
    "players": 5227,
-   "new_characters": 1558
+   "new_characters": 1557
   },
   {
    "date": "2026-11-26",
    "new_players": 762,
    "players": 5202,
-   "new_characters": 1451
+   "new_characters": 1449
   },
   {
    "date": "2026-11-27",
    "new_players": 626,
    "players": 5065,
-   "new_characters": 1198
+   "new_characters": 1197
   },
   {
    "date": "2026-11-28",
    "new_players": 521,
    "players": 5066,
-   "new_characters": 1103
+   "new_characters": 1101
   },
   {
    "date": "2026-11-29",
    "new_players": 517,
    "players": 5058,
-   "new_characters": 1134
+   "new_characters": 1131
   },
   {
    "date": "2026-11-30",
    "new_players": 423,
    "players": 4450,
-   "new_characters": 840
+   "new_characters": 838
+  },
+  {
+   "date": "2026-12-01",
+   "new_players": 471,
+   "players": 5007,
+   "new_characters": 1063
   }
  ],
  "classes": [
   {
    "name": "Extreme",
-   "count": 9798
+   "count": 9819
   },
   {
    "name": "Gunner",
@@ -150,41 +156,41 @@
   },
   {
    "name": "Archer",
-   "count": 4576
+   "count": 4582
   },
   {
    "name": "Swordsman",
-   "count": 4305
+   "count": 4316
   },
   {
    "name": "Brawler",
-   "count": 3592
+   "count": 3598
   },
   {
    "name": "Shaman",
-   "count": 1954
+   "count": 1960
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 13207
+   "count": 13214
   },
   {
    "name": "Mystic Peak",
-   "count": 8776
+   "count": 8806
   },
   {
    "name": "Phoenix",
-   "count": 7273
+   "count": 7286
   }
  ],
- "updated": "2026-12-01T23:20:10+08:00",
- "testers": 17575,
- "characters": 29256,
+ "updated": "2026-12-02T01:20:08+08:00",
+ "testers": 17609,
+ "characters": 29306,
  "today": {
-  "date": "2026-12-01",
-  "new_players": 457,
-  "players": 4955
+  "date": "2026-12-02",
+  "new_players": 20,
+  "players": 640
  }
 }
