@@ -178,9 +178,6 @@ section.raised { background: var(--ground-2); }
 .show { margin-top: 28px; }
 .show-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 14px; }
 .show-head h3 { font-size: 24px; text-transform: uppercase; letter-spacing: .02em; }
-.tabs { display: flex; gap: 8px; }
-.tabs button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; color: var(--text-2); font: 600 15px/1 var(--label); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
-.tabs button[aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: #1a1206; }
 .show-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .show-nav .pos { min-width: 52px; color: var(--muted); font: 600 14px/1 var(--label); letter-spacing: .1em; text-align: center; font-variant-numeric: tabular-nums; }
 .show-nav button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
@@ -194,19 +191,6 @@ section.raised { background: var(--ground-2); }
 .track figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 16px 12px; background: linear-gradient(0deg, rgba(13, 10, 7, .88), rgba(13, 10, 7, 0)); color: var(--text); font: 600 15px/1.2 var(--label); letter-spacing: .12em; text-transform: uppercase; }
 .track figcaption small { display: block; margin-top: 2px; color: var(--muted); font: 400 13px/1.3 var(--body); letter-spacing: 0; text-transform: none; }
 
-/* Schools and classes */
-.schools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 30px 0 0; padding: 0; list-style: none; text-align: center; }
-.schools li { min-width: 0; }
-.schools img { width: min(100%, 168px); margin: 0 auto 10px; filter: drop-shadow(0 12px 26px rgba(0, 0, 0, .55)); }
-.schools b { display: block; color: var(--text); font: 700 clamp(18px, 4.6vw, 28px)/1.1 var(--display); text-transform: uppercase; }
-.schools .n { display: block; margin-top: 6px; color: var(--muted); font-size: 13px; line-height: 1.3; }
-.schools .n b { display: block; color: var(--gold); font: 700 22px/1 var(--display); text-transform: none; font-variant-numeric: tabular-nums; }
-.schools .share { display: block; height: 4px; margin: 10px auto 0; max-width: 168px; background: rgba(255, 255, 255, .1); border-radius: 2px; overflow: hidden; }
-.schools .share i { display: block; height: 100%; background: var(--gold); }
-.classes { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 0; padding: 0; list-style: none; }
-.classes li { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font: 600 15px/1.2 var(--label); letter-spacing: .08em; text-transform: uppercase; }
-.classes .n { color: var(--muted); font: 400 13px/1 var(--body); letter-spacing: 0; font-variant-numeric: tabular-nums; }
-.classes-title { margin: 34px 0 -22px; color: var(--gold); font: 600 13px/1.2 var(--label); letter-spacing: .2em; text-transform: uppercase; }
 
 /* Player activity (assets/stats.json, refreshed hourly by the stats job) */
 .stats-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 30px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
@@ -291,8 +275,7 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
     <a class="brand" href="#top" aria-label="BossRan Mobile home"><img src="assets/logo.png" width="1111" height="376" alt="BossRan Mobile"></a>
     <nav aria-label="Main">
       <a href="#gameplay">Gameplay</a>
-      <a href="#schools">Schools</a>
-      <a href="#gallery">Gallery</a>
+      <a href="#screenshots">Screenshots</a>
       <a href="#community">Community</a>
       <a href="#faq">Help</a>
     </nav>
@@ -307,11 +290,8 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
         src="assets/art/hero-last-train-1600.webp"
         srcset="assets/art/hero-last-train-960.webp 960w, assets/art/hero-last-train-1600.webp 1600w"
         sizes="(min-width: 860px) 76vw, 100vw" data-name="Last Train">
-      <img style="--fx:60%" alt="" width="1600" height="900" decoding="async" data-art="hero-frostline-gate" data-name="Frostline Gate">
       <img style="--fx:64%" alt="" width="1600" height="900" decoding="async" data-art="hero-ginkgo-gate" data-name="Ginkgo Gate">
       <img style="--fx:66%" alt="" width="1600" height="900" decoding="async" data-art="hero-frost-moon" data-name="Frost Moon">
-      <img style="--fx:64%" alt="" width="1600" height="900" decoding="async" data-art="hero-lantern-vigil" data-name="Lantern Vigil">
-      <img style="--fx:58%" alt="" width="1600" height="900" decoding="async" data-art="hero-sunbreak" data-name="Sunbreak">
     </div>
     <div class="wrap">
       <div class="hero-copy">
@@ -395,33 +375,13 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
         </div>
         <ul class="track" tabindex="0" aria-labelledby="shots-title" style="--ar: 2.25">
           <li><figure><img loading="lazy" width="1440" height="632" src="assets/shots/death-prison-godlike-1440.webp" srcset="assets/shots/death-prison-godlike-800.webp 800w, assets/shots/death-prison-godlike-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A party fighting a boss in Death Prison with a Godlike kill streak on screen"><figcaption>Death Prison 3F<small>Boss hunt with the party</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/club-war-crowd-1440.webp" srcset="assets/shots/club-war-crowd-800.webp 800w, assets/shots/club-war-crowd-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Dozens of players clashing in a Club War with a Killing Spree on screen"><figcaption>Club War<small>Killing Spree in the Trading E-Room</small></figcaption></figure></li>
           <li><figure><img loading="lazy" width="1440" height="666" src="assets/shots/royal-rumble-1440.webp" srcset="assets/shots/royal-rumble-800.webp 800w, assets/shots/royal-rumble-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A Triple Kill in the Royal Rumble arena"><figcaption>Royal Rumble<small>Every player for themselves</small></figcaption></figure></li>
-          <li><figure><img loading="lazy" width="1440" height="632" src="assets/shots/death-prison-dominating-1440.webp" srcset="assets/shots/death-prison-dominating-800.webp 800w, assets/shots/death-prison-dominating-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Players surrounded by monsters in Death Prison with Dominating on screen"><figcaption>Death Prison 3F<small>Dominating</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/mutant-b3-1440.webp" srcset="assets/shots/mutant-b3-800.webp 800w, assets/shots/mutant-b3-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A red skill beam crossing a dark hall in Mutant B3"><figcaption>Mutant B3<small>Hunting in the dark</small></figcaption></figure></li>
           <li><figure><img loading="lazy" width="1440" height="658" src="assets/shots/practicing-yard-1440.webp" srcset="assets/shots/practicing-yard-800.webp 800w, assets/shots/practicing-yard-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Party combat in the Practicing Yard with an Ultra Kill on screen"><figcaption>Practicing Yard<small>Party combat</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="632" src="assets/shots/death-prison-dominating-1440.webp" srcset="assets/shots/death-prison-dominating-800.webp 800w, assets/shots/death-prison-dominating-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Players surrounded by monsters in Death Prison with Dominating on screen"><figcaption>Death Prison 3F<small>Dominating</small></figcaption></figure></li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <section id="schools" class="band raised" aria-labelledby="schools-title">
-    <div class="wrap">
-      <p class="kicker">Three schools · six classes</p>
-      <h2 id="schools-title">Which school <span>is yours?</span></h2>
-      <p class="lead">Your school is your side in every war. Choose it once, then make it the one everybody fears.</p>
-      <ul class="schools" id="school-list">
-        <li data-school="Sacred Gate"><img src="assets/school-0.png" width="256" height="256" loading="lazy" alt=""><b>Sacred Gate</b><span class="n" hidden></span><span class="share" hidden><i></i></span></li>
-        <li data-school="Mystic Peak"><img src="assets/school-1.png" width="256" height="256" loading="lazy" alt=""><b>Mystic Peak</b><span class="n" hidden></span><span class="share" hidden><i></i></span></li>
-        <li data-school="Phoenix"><img src="assets/school-2.png" width="256" height="256" loading="lazy" alt=""><b>Phoenix</b><span class="n" hidden></span><span class="share" hidden><i></i></span></li>
-      </ul>
-      <p class="classes-title" id="classes-title">Classes</p>
-      <ul class="classes" id="class-list" aria-labelledby="classes-title">
-        <li data-class="Brawler">Brawler</li>
-        <li data-class="Swordsman">Swordsman</li>
-        <li data-class="Archer">Archer</li>
-        <li data-class="Shaman">Shaman</li>
-        <li data-class="Extreme">Extreme</li>
-        <li data-class="Gunner">Gunner</li>
-      </ul>
     </div>
   </section>
 
@@ -444,16 +404,13 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
     </div>
   </section>
 
-  <section id="gallery" class="band raised" aria-labelledby="gallery-title">
+  <section id="screenshots" class="band raised" aria-labelledby="screenshots-title">
     <div class="wrap">
-      <p class="kicker">Gallery</p>
-      <h2 id="gallery-title">Key art <span>from the launcher.</span></h2>
+      <p class="kicker">Screenshots</p>
+      <h2 id="screenshots-title">Straight from <span>our players.</span></h2>
+      <p class="lead">Screenshots shared in our Discord and Facebook group, taken on their own phones.</p>
       <div class="show" data-show data-auto="5000">
         <div class="show-head">
-          <div class="tabs" role="tablist" aria-label="Key art sets">
-            <button type="button" role="tab" id="tab-duo" aria-controls="set-duo" aria-selected="true">Duo</button>
-            <button type="button" role="tab" id="tab-solo" aria-controls="set-solo" aria-selected="false" tabindex="-1">Solo</button>
-          </div>
           <div class="show-nav">
             <span class="pos" aria-hidden="true"></span>
             <button type="button" data-act="toggle" aria-label="Pause slideshow"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
@@ -461,8 +418,17 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
             <button type="button" data-act="next" aria-label="Next picture"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
           </div>
         </div>
-        <ul class="track" id="set-duo" role="tabpanel" aria-labelledby="tab-duo" tabindex="0" data-art-set="neon-crossing:Neon Crossing|crimson-line:Crimson Line|high-voltage:High Voltage|moon-circuit:Moon Circuit|overdrive:Overdrive|paper-tigers:Paper Tigers|blue-ice:Blue Ice|aurora-watch:Aurora Watch"></ul>
-        <ul class="track" id="set-solo" role="tabpanel" aria-labelledby="tab-solo" tabindex="0" hidden data-art-set="midnight-relay:Midnight Relay|zero-hour:Zero Hour|frost-petals:Frost Petals|northbound:Northbound|polar-signal:Polar Signal|red-solstice:Red Solstice|ember-courtyard:Ember Courtyard|storm-lantern:Storm Lantern"></ul>
+        <ul class="track" tabindex="0" aria-labelledby="screenshots-title" style="--ar: 2.25">
+          <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/club-war-spree-1440.webp" srcset="assets/shots/club-war-spree-800.webp 800w, assets/shots/club-war-spree-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Two clubs meeting in the Trading E-Room during Club War"><figcaption>Club War<small>Two clubs, one room</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/boss-raid-night-1440.webp" srcset="assets/shots/boss-raid-night-800.webp 800w, assets/shots/boss-raid-night-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Players fighting a giant armoured boss at night"><figcaption>Sacred Gate<small>Boss raid at night</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="655" src="assets/shots/first-blood-yard-1440.webp" srcset="assets/shots/first-blood-yard-800.webp 800w, assets/shots/first-blood-yard-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="First Blood on screen during a fight in the Practicing Yard"><figcaption>Practicing Yard<small>First Blood</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/mega-kill-fire-1440.webp" srcset="assets/shots/mega-kill-fire-800.webp 800w, assets/shots/mega-kill-fire-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Fire skills filling the screen in Death Prison with Mega Kill on screen"><figcaption>Death Prison 3F<small>Mega Kill</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="606" src="assets/shots/triple-kill-1440.webp" srcset="assets/shots/triple-kill-800.webp 800w, assets/shots/triple-kill-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A Triple Kill in the middle of a party fight"><figcaption>Party fight<small>Triple Kill</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/skill-dome-1440.webp" srcset="assets/shots/skill-dome-800.webp 800w, assets/shots/skill-dome-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A blue skill dome bursting over players in the square"><figcaption>Sacred Gate<small>Skills lighting up the square</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="642" src="assets/shots/red-vs-blue-1440.webp" srcset="assets/shots/red-vs-blue-800.webp 800w, assets/shots/red-vs-blue-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="First Blood at the start of a Red vs Blue match"><figcaption>Red vs Blue<small>First Blood in Club PK</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="663" src="assets/shots/yard-duel-1440.webp" srcset="assets/shots/yard-duel-800.webp 800w, assets/shots/yard-duel-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A fire slash arcing across a duel in the Practicing Yard"><figcaption>Practicing Yard<small>One on one</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/another-world-1440.webp" srcset="assets/shots/another-world-800.webp 800w, assets/shots/another-world-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A character and pet facing a giant gorilla on an open field"><figcaption>Another World<small>Hunting with a pet</small></figcaption></figure></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -488,11 +454,8 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
           </div>
         </li>
         <li>
-          <h3>Pick your school</h3>
+          <h3>Create your character</h3>
           <p>Choose a school and a class, name your character, and enter the game.</p>
-          <div class="row">
-            <a class="btn btn-ghost btn-sm" href="#schools">See the schools</a>
-          </div>
         </li>
       </ol>
 
@@ -623,7 +586,7 @@ const OPENING = new Date('2026-12-04T18:00:00+08:00');   // Friday 4 December 20
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Old links (app, Discord guide, earlier posts) keep working under their new names.
-const OLD_LINKS = { '#test': '#play', '#signup': '#play', '#android-beta': '#install', '#play-beta': '#play-store', '#teaser': '#gameplay', '#posters': '#community', '#stats': '#activity' };
+const OLD_LINKS = { '#test': '#play', '#signup': '#play', '#android-beta': '#install', '#play-beta': '#play-store', '#teaser': '#gameplay', '#posters': '#community', '#stats': '#activity', '#schools': '#gameplay', '#gallery': '#screenshots' };
 function openLinkedDetails(hash) {
   if (OLD_LINKS[hash]) { location.replace(OLD_LINKS[hash]); return; }
   if (!/^#[\w-]+$/.test(hash)) return;
@@ -730,24 +693,6 @@ openLinkedDetails(location.hash);
   schedule();
   if (playing) setTimeout(() => load(slides[1]), 2500);
 })();
-
-// Gallery sets are listed once in data-art-set as "file:Name|file:Name".
-document.querySelectorAll('[data-art-set]').forEach(track => {
-  track.dataset.artSet.split('|').forEach(item => {
-    const [file, name] = item.split(':');
-    const li = document.createElement('li');
-    const fig = document.createElement('figure');
-    const img = document.createElement('img');
-    img.loading = 'lazy'; img.decoding = 'async'; img.width = 1280; img.height = 720;
-    img.alt = 'BossRan Mobile key art: ' + name;
-    img.sizes = '(min-width: 1060px) 920px, 88vw';
-    img.srcset = 'assets/art/' + file + '-720.webp 720w, assets/art/' + file + '-1280.webp 1280w';
-    img.src = 'assets/art/' + file + '-1280.webp';
-    const cap = document.createElement('figcaption');
-    cap.textContent = name;
-    fig.append(img, cap); li.append(fig); track.append(li);
-  });
-});
 
 // Slideshows: sideways scrollers with arrows, keyboard, position and gentle auto-advance.
 document.querySelectorAll('[data-show]').forEach(show => {
@@ -876,27 +821,6 @@ gameplayVideo.addEventListener('play', () => { gameplayPlay.hidden = true; });
     lab.textContent = !shown ? '' : (i < 2 || d.date.endsWith('-01')) ? dayName(d.date) : String(Number(d.date.slice(8)));
     labels.append(lab);
   });
-
-  // Schools and classes: how many characters chose each
-  if (s.schools && s.schools.length) {
-    const max = Math.max(...s.schools.map(r => r.count));
-    s.schools.forEach(r => {
-      const li = document.querySelector('[data-school="' + r.name + '"]');
-      if (!li) return;
-      const n = li.querySelector('.n'); n.innerHTML = '<b>' + fmt(r.count) + '</b> characters'; n.hidden = false;
-      const share = li.querySelector('.share'); share.firstElementChild.style.width = (r.count / max * 100).toFixed(1) + '%'; share.hidden = false;
-    });
-  }
-  if (s.classes && s.classes.length) {
-    const list = document.getElementById('class-list');
-    s.classes.forEach(r => {
-      const li = list.querySelector('[data-class="' + r.name + '"]');
-      if (!li) return;
-      const n = document.createElement('span'); n.className = 'n'; n.textContent = fmt(r.count);
-      li.append(n);
-      list.append(li);
-    });
-  }
 
   const up = new Date(s.updated);
   document.getElementById('stats-updated').textContent = 'Updated ' +
