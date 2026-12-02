@@ -241,6 +241,9 @@ section.raised { background: var(--ground-2); }
 .posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 22px; margin: 34px 0 0; padding: 0; list-style: none; }
 .posts a { display: block; color: var(--text); font-weight: 650; text-underline-offset: 4px; }
 .posts img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 8px; }
+.rules { margin-top: 48px; scroll-margin-top: 90px; }
+.rules h3 { font-size: 24px; text-transform: uppercase; letter-spacing: .02em; }
+.rules .said { grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 0 32px; margin-top: 14px; }
 
 footer { border-top: 1px solid var(--line); padding: 32px 0 calc(44px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 13px; }
 footer .brand img { height: 44px; width: auto; margin-bottom: 18px; }
@@ -504,6 +507,14 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
         <li><a href="https://www.facebook.com/reel/1817162786155067/"><img src="assets/facebook-settings.jpg" alt="" loading="lazy">Customize your controls and settings</a></li>
         <li><a href="https://www.facebook.com/122112926391492315/posts/122118875091492315"><img src="assets/facebook-reports-wide.jpg" alt="" loading="lazy">How to report a bug</a></li>
       </ul>
+      <div class="rules" id="rules">
+        <h3 id="rules-title">Fair play</h3>
+        <ul class="said" aria-labelledby="rules-title">
+          <li><b>Respect the GMs</b><p>Insults, harassment and toxic shouts against game masters or management will not be tolerated.</p></li>
+          <li><b>Bans cover the device</b><p>A ban covers every account on the same device.</p></li>
+          <li><b>We favour no one</b><p>Not guild leaders, not donators. We are 100% fair and unbiased.</p></li>
+        </ul>
+      </div>
     </div>
   </section>
 
