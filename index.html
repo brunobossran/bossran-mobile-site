@@ -159,15 +159,6 @@ h2 span { color: var(--gold); }
 section.band { padding: clamp(48px, 7vw, 92px) 0; border-top: 1px solid var(--line); }
 section.raised { background: var(--ground-2); }
 
-/* Gameplay: phone in two hands with a live loop, and what players said about it */
-.split { display: grid; gap: 28px; align-items: center; }
-@media (min-width: 900px) { .split { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 48px; } }
-.rig-crop { width: 100%; margin: 0; aspect-ratio: 1700 / 960; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent); mask-image: linear-gradient(180deg, #000 82%, transparent); }
-.rig { position: relative; width: 100%; aspect-ratio: 1700 / 1150; }
-.rig > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-.rig .screen { position: absolute; left: 15.294%; top: 12%; width: 69.412%; height: 47.478%; border-radius: 3.9% / 8.42%; overflow: hidden; background: #000; }
-.rig .screen video { width: 100%; height: 100%; object-fit: cover; }
-.clip-control { display: block; margin: 0 auto; padding: 6px 12px; min-height: 44px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .said { display: grid; gap: 0; margin: 24px 0 0; padding: 0; list-style: none; }
 .said li { padding: 16px 0; border-top: 1px solid var(--line); }
 .said b { display: block; color: var(--text); font: 700 24px/1.15 var(--display); text-transform: uppercase; letter-spacing: .01em; }
@@ -179,16 +170,10 @@ section.raised { background: var(--ground-2); }
 .player .big-play span { display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; border-radius: 50%; background: var(--red); box-shadow: 0 10px 40px rgba(226, 52, 38, .55), 0 0 0 8px rgba(226, 52, 38, .22); transition: transform .15s; }
 .player .big-play:hover span { transform: scale(1.06); }
 .player .big-play svg { width: 34px; height: 34px; margin-left: 5px; color: #fff; }
-.players { display: grid; gap: 26px 22px; margin: 40px 0 0; }
-.players figure { margin: 0; min-width: 0; }
-.players .player { margin: 0; max-width: none; }
-.players figcaption { margin-top: 10px; color: var(--faint); font-size: 13px; }
-@media (min-width: 860px) { .players { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Slideshows: native sideways scrollers with snap, arrows and keyboard */
 .show { margin-top: 28px; }
 .show-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 14px; }
-.show-head h3 { font-size: 24px; text-transform: uppercase; letter-spacing: .02em; }
 .show-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .show-nav .pos { min-width: 52px; color: var(--muted); font: 600 14px/1 var(--label); letter-spacing: .1em; text-align: center; font-variant-numeric: tabular-nums; }
 .show-nav button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
@@ -263,6 +248,102 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px; colo
 footer nav a:hover { color: var(--gold); }
 footer p { margin: 0 0 6px; max-width: 80ch; }
 
+
+/* ===== Cleaner layout, 3 Dec ===== */
+.wide-only { display: none; }
+@media (min-width: 860px) { .wide-only { display: inline; } }
+@media (max-width: 859px) {
+  .hero-art { aspect-ratio: 3 / 2; max-height: 36vh; }
+  .hero-copy { margin-top: -64px; padding-bottom: 18px; }
+  .hero-copy .kicker { margin-bottom: 8px; }
+  .hero .lead { margin-top: 10px; font-size: 16px; line-height: 1.45; }
+  .count { margin-top: 16px; }
+  .count div { padding: 10px 4px 8px; }
+  .count b { font-size: clamp(32px, 9.6vw, 48px); }
+  .count span { font-size: 11px; }
+  .count-when { margin-top: 8px; font-size: 14px; }
+  .play { margin-top: 16px; gap: 8px 12px; }
+  [data-device="android"] .play .store img, [data-device="ios"] .play .store img { height: 50px; }
+  .hero-stats { margin-top: 2px; }
+  .hero-dots { position: absolute; top: 4px; right: 4px; margin: 0; gap: 0; }
+}
+
+/* One video player with a clean cover */
+.theater { margin: 28px 0 0; }
+.theater .player { margin: 0; max-width: none; border-radius: 14px; }
+.theater .big-play { align-items: flex-end; justify-content: flex-start; gap: 12px; padding: 16px; background: linear-gradient(0deg, rgba(13, 10, 7, .82), rgba(13, 10, 7, 0) 48%); text-align: left; }
+.theater .big-play span { flex: none; width: 54px; height: 54px; box-shadow: 0 6px 24px rgba(226, 52, 38, .5); }
+.theater .big-play svg { width: 22px; height: 22px; margin-left: 3px; }
+.theater .big-play b { color: #fff; font: 700 22px/1.1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+.theater .big-play small { display: block; margin-top: 3px; color: var(--muted); font: 400 13px/1.3 var(--body); letter-spacing: 0; text-transform: none; }
+.reel { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+.reel::-webkit-scrollbar { display: none; }
+.reel button { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 600 14px/1 var(--label); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.reel button[aria-pressed="true"] { border-color: var(--gold); background: rgba(247, 196, 72, .1); color: var(--text); }
+@media (min-width: 900px) { .theater { max-width: 1000px; } }
+
+/* What you get: four real screenshots with one line each */
+.perks { display: grid; gap: 0; margin: 28px 0 0; padding: 0; list-style: none; }
+.perks li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.perks img { width: 104px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.perks b { display: block; color: var(--text); font: 700 21px/1.15 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+.perks p { margin: 3px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+@media (min-width: 860px) {
+  .perks { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
+  .perks li { display: block; padding: 0; border: 0; }
+  .perks img { width: 100%; aspect-ratio: 16 / 10; margin-bottom: 12px; border-radius: 10px; }
+}
+
+/* Player activity: one row of numbers on phones */
+@media (max-width: 759px) {
+  .stats-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 20px; }
+  .stats-tiles li { padding: 14px 4px 12px 0; }
+  .stats-tiles b { font-size: clamp(22px, 6.6vw, 30px); }
+  .stats-tiles span { margin-top: 5px; font-size: 10.5px; letter-spacing: .05em; }
+  .stats-tiles small { font-size: 11px; }
+  .stats-panel { margin-top: 20px; }
+  .day-chart { height: 110px; }
+}
+
+/* Start playing: the install guides live inside step 1 */
+.steps-v { grid-template-columns: none !important; gap: 0 !important; max-width: 720px; }
+.steps .guides { margin: 12px 0 0 -64px; }
+.steps .guides details:first-child { border-top: 1px solid var(--line); }
+.steps .guides details:last-child { border-bottom: 0; }
+@media (min-width: 900px) {
+  .start-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+  .start-head { position: sticky; top: 96px; }
+  .steps-v { margin-top: 0; }
+  .steps-v > li { padding: 20px 0 20px 64px; border-top: 1px solid var(--line); }
+  .steps-v > li::before { top: 14px; }
+  .steps .guides { margin-left: 0; }
+}
+
+/* Community: three tiles, swipe row of posts, Fair play card */
+.social { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 560px; }
+.social .btn { flex-direction: column; gap: 8px; min-height: 86px; padding: 12px 6px; font-size: 14px; letter-spacing: .04em; line-height: 1.15; text-align: center; }
+.social .btn svg { width: 26px; height: 26px; }
+@media (max-width: 759px) {
+  .posts { display: flex; gap: 14px; margin-top: 26px; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .posts::-webkit-scrollbar { display: none; }
+  .posts li { flex: 0 0 74%; min-width: 0; scroll-snap-align: start; }
+}
+.rules { margin-top: 36px; padding: 18px 20px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(13, 10, 7, .45); }
+.rules h3 { color: var(--gold); font: 600 13px/1.2 var(--label); letter-spacing: .2em; }
+.rules .said { margin-top: 6px; }
+.rules .said li { padding: 10px 0; border-top: 0; }
+.rules .said b { font-size: 20px; }
+.rules .said p { font-size: 14px; }
+
+/* Footer: two tidy columns of links */
+.foot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; max-width: 480px; margin-bottom: 14px; }
+footer nav { display: grid; gap: 0; margin: 0; }
+footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
+@media (min-width: 760px) {
+  .foot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 64px; align-items: start; }
+  .foot .legal { grid-column: 1 / -1; margin-top: 8px; }
+}
+
 @media (min-width: 760px) { :root { --gutter: 24px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -314,7 +395,7 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
       <div class="hero-copy">
         <p class="kicker" id="hero-kicker">Grand Opening · <span data-open="date">December 4</span></p>
         <h1 id="hero-title">Be the boss <span>on mobile.</span></h1>
-        <p class="lead">BossRan / BabyRan gameplay, rebuilt for Android, iPhone and iPad. Call your squad and fight your way to the top.</p>
+        <p class="lead">BossRan / BabyRan gameplay, rebuilt for Android, iPhone and iPad.<span class="wide-only"> Call your squad and fight your way to the top.</span></p>
 
         <div id="opening">
           <div class="count" id="count" role="timer" aria-label="Time left until the Grand Opening">
@@ -333,7 +414,7 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
           <a class="store" data-os="ios" data-store="ios" href="https://testflight.apple.com/join/b6cz2WRG" aria-label="Download for iPhone or iPad with TestFlight"><img width="120" height="40" src="assets/badge-appstore.svg" alt="Download on the App Store"></a>
           <p class="play-more">
             <a data-os="android" href="https://downloads.bossran.net/android/alpha/download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download APK</a>
-            <a href="#start">How to install</a>
+            <a href="#install">How to install</a>
           </p>
         </div>
 
@@ -350,65 +431,26 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
 
   <section id="gameplay" class="band" aria-labelledby="gameplay-title">
     <div class="wrap">
-      <div class="split">
-        <div>
-          <figure class="rig-crop" aria-label="A phone held in two hands, playing BossRan Mobile">
-            <div class="rig">
-              <img src="assets/stage-under.svg" alt="" loading="lazy">
-              <div class="screen"><video id="loop" data-src="assets/guild-battle-loop.mp4" poster="assets/guild-battle-poster.jpg" muted loop playsinline preload="none" aria-label="BossRan Mobile gameplay: players battling in an arena"></video></div>
-              <img src="assets/stage-over.svg" alt="" loading="lazy">
-            </div>
-          </figure>
-          <button class="clip-control" id="clip-control" type="button" aria-controls="loop" hidden>Play gameplay</button>
+      <p class="kicker">Gameplay</p>
+      <h2 id="gameplay-title">The full game, <span>in your hands.</span></h2>
+
+      <div class="theater">
+        <div class="player">
+          <video id="main-video" poster="assets/trailer-cover.jpg" preload="none" playsinline aria-label="BossRan Mobile Grand Opening trailer"></video>
+          <button class="big-play" type="button" aria-label="Play the video"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span><b><i id="play-title" style="font-style:normal">Watch the trailer</i><small id="play-note">2 minutes · made from our players' clips</small></b></button>
         </div>
-        <div>
-          <p class="kicker">Gameplay</p>
-          <h2 id="gameplay-title">The full game, <span>in your hands.</span></h2>
-          <ul class="said">
-            <li><b>The BossRan you know</b><p>The same skills, items and wars as BossRan and BabyRan on PC.</p></li>
-            <li><b>It looks like PC</b><p>The full 3D world on your screen, with graphics settings from Smooth to High for your phone.</p></li>
-            <li><b>Play it anywhere</b><p>Android phones, iPhone and iPad. Touch controls you can move and resize.</p></li>
-            <li><b>The music that takes you back</b><p>The map music and sound effects you grew up with.</p></li>
-          </ul>
+        <div class="reel" role="group" aria-label="Choose a video">
+          <button type="button" aria-pressed="true" data-video="assets/trailer.mp4" data-poster="assets/trailer-cover.jpg" data-title="Watch the trailer" data-note="2 minutes · made from our players' clips">Grand Opening trailer</button>
+          <button type="button" aria-pressed="false" data-video="assets/gameplay-cw.mp4" data-poster="assets/gameplay-cw.jpg" data-title="Watch Club War" data-note="Recorded on a phone">Club War</button>
         </div>
       </div>
 
-      <div class="players">
-        <figure>
-          <div class="player">
-            <video id="trailer-video" src="assets/trailer.mp4" poster="assets/trailer.jpg" preload="none" playsinline controls aria-label="BossRan Mobile Grand Opening trailer"></video>
-            <button class="big-play" type="button" aria-label="Play the Grand Opening trailer"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>
-          </div>
-          <figcaption>Grand Opening trailer, cut from our players' clips.</figcaption>
-        </figure>
-        <figure>
-          <div class="player">
-            <video id="gameplay-video" src="assets/gameplay-cw.mp4" poster="assets/gameplay-cw.jpg" preload="none" playsinline controls aria-label="BossRan Mobile Club War gameplay"></video>
-            <button class="big-play" type="button" aria-label="Play the Club War gameplay video"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>
-          </div>
-          <figcaption>Club War, recorded on a phone.</figcaption>
-        </figure>
-      </div>
-
-      <div class="show" data-show data-auto="6000">
-        <div class="show-head">
-          <h3 id="shots-title">In the game</h3>
-          <div class="show-nav">
-            <span class="pos" aria-hidden="true"></span>
-            <button type="button" data-act="toggle" aria-label="Pause slideshow"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
-            <button type="button" data-act="prev" aria-label="Previous picture"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
-            <button type="button" data-act="next" aria-label="Next picture"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
-          </div>
-        </div>
-        <ul class="track" tabindex="0" aria-labelledby="shots-title" style="--ar: 2.25">
-          <li><figure><img loading="lazy" width="1440" height="632" src="assets/shots/death-prison-godlike-1440.webp" srcset="assets/shots/death-prison-godlike-800.webp 800w, assets/shots/death-prison-godlike-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A party fighting a boss in Death Prison with a Godlike kill streak on screen"><figcaption>Death Prison 3F<small>Boss hunt with the party</small></figcaption></figure></li>
-          <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/club-war-crowd-1440.webp" srcset="assets/shots/club-war-crowd-800.webp 800w, assets/shots/club-war-crowd-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Dozens of players clashing in a Club War with a Killing Spree on screen"><figcaption>Club War<small>Killing Spree in the Trading E-Room</small></figcaption></figure></li>
-          <li><figure><img loading="lazy" width="1440" height="666" src="assets/shots/royal-rumble-1440.webp" srcset="assets/shots/royal-rumble-800.webp 800w, assets/shots/royal-rumble-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A Triple Kill in the Royal Rumble arena"><figcaption>Royal Rumble<small>Every player for themselves</small></figcaption></figure></li>
-          <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/mutant-b3-1440.webp" srcset="assets/shots/mutant-b3-800.webp 800w, assets/shots/mutant-b3-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A red skill beam crossing a dark hall in Mutant B3"><figcaption>Mutant B3<small>Hunting in the dark</small></figcaption></figure></li>
-          <li><figure><img loading="lazy" width="1440" height="658" src="assets/shots/practicing-yard-1440.webp" srcset="assets/shots/practicing-yard-800.webp 800w, assets/shots/practicing-yard-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Party combat in the Practicing Yard with an Ultra Kill on screen"><figcaption>Practicing Yard<small>Party combat</small></figcaption></figure></li>
-          <li><figure><img loading="lazy" width="1440" height="632" src="assets/shots/death-prison-dominating-1440.webp" srcset="assets/shots/death-prison-dominating-800.webp 800w, assets/shots/death-prison-dominating-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Players surrounded by monsters in Death Prison with Dominating on screen"><figcaption>Death Prison 3F<small>Dominating</small></figcaption></figure></li>
-        </ul>
-      </div>
+      <ul class="perks">
+        <li><img loading="lazy" width="800" height="360" src="assets/shots/club-war-crowd-800.webp" alt=""><div><b>The BossRan you know</b><p>The same skills, items and wars as BossRan and BabyRan on PC.</p></div></li>
+        <li><img loading="lazy" width="800" height="360" src="assets/shots/boss-raid-night-800.webp" alt=""><div><b>It looks like PC</b><p>The full 3D world, with graphics settings from Smooth to High.</p></div></li>
+        <li><img loading="lazy" width="800" height="360" src="assets/shots/yard-duel-800.webp" alt=""><div><b>Play it anywhere</b><p>Android, iPhone and iPad. Move and resize every button.</p></div></li>
+        <li><img loading="lazy" width="800" height="360" src="assets/shots/another-world-800.webp" alt=""><div><b>The music that takes you back</b><p>The map music and sounds you grew up with.</p></div></li>
+      </ul>
     </div>
   </section>
 
@@ -417,8 +459,8 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
       <p class="kicker">Player activity</p>
       <h2 id="activity-title">The server <span>is already busy.</span></h2>
       <ul class="stats-tiles">
-        <li><b data-stat="players_total">0</b><span>Players</span><small>accounts created</small></li>
-        <li><b data-stat="characters">0</b><span>Characters</span><small>created so far</small></li>
+        <li><b data-stat="players_total">0</b><span>Players</span><small>accounts</small></li>
+        <li><b data-stat="characters">0</b><span>Characters</span><small>created</small></li>
         <li><b data-stat="players">0</b><span>Played</span><small data-stat-day></small></li>
         <li><b data-stat="new_players">0</b><span>New players</span><small data-stat-day></small></li>
       </ul>
@@ -434,8 +476,8 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
   <section id="screenshots" class="band raised" aria-labelledby="screenshots-title">
     <div class="wrap">
       <p class="kicker">Screenshots</p>
-      <h2 id="screenshots-title">Straight from <span>our players.</span></h2>
-      <p class="lead">Screenshots shared in our Discord and Facebook group, taken on their own phones.</p>
+      <h2 id="screenshots-title">Real fights, <span>real phones.</span></h2>
+      <p class="lead">Screenshots from the game. Most were shared by our players on Discord and Facebook.</p>
       <div class="show" data-show data-auto="5000">
         <div class="show-head">
           <div class="show-nav">
@@ -448,11 +490,12 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
         <ul class="track" tabindex="0" aria-labelledby="screenshots-title" style="--ar: 2.25">
           <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/club-war-spree-1440.webp" srcset="assets/shots/club-war-spree-800.webp 800w, assets/shots/club-war-spree-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Two clubs meeting in the Trading E-Room during Club War"><figcaption>Club War<small>Two clubs, one room</small></figcaption></figure></li>
           <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/boss-raid-night-1440.webp" srcset="assets/shots/boss-raid-night-800.webp 800w, assets/shots/boss-raid-night-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Players fighting a giant armoured boss at night"><figcaption>Sacred Gate<small>Boss raid at night</small></figcaption></figure></li>
-          <li><figure><img loading="lazy" width="1440" height="655" src="assets/shots/first-blood-yard-1440.webp" srcset="assets/shots/first-blood-yard-800.webp 800w, assets/shots/first-blood-yard-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="First Blood on screen during a fight in the Practicing Yard"><figcaption>Practicing Yard<small>First Blood</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="632" src="assets/shots/death-prison-godlike-1440.webp" srcset="assets/shots/death-prison-godlike-800.webp 800w, assets/shots/death-prison-godlike-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A party fighting a boss in Death Prison with a Godlike kill streak on screen"><figcaption>Death Prison 3F<small>Boss hunt with the party</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="666" src="assets/shots/royal-rumble-1440.webp" srcset="assets/shots/royal-rumble-800.webp 800w, assets/shots/royal-rumble-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A Triple Kill in the Royal Rumble arena"><figcaption>Royal Rumble<small>Every player for themselves</small></figcaption></figure></li>
           <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/mega-kill-fire-1440.webp" srcset="assets/shots/mega-kill-fire-800.webp 800w, assets/shots/mega-kill-fire-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="Fire skills filling the screen in Death Prison with Mega Kill on screen"><figcaption>Death Prison 3F<small>Mega Kill</small></figcaption></figure></li>
-          <li><figure><img loading="lazy" width="1440" height="606" src="assets/shots/triple-kill-1440.webp" srcset="assets/shots/triple-kill-800.webp 800w, assets/shots/triple-kill-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A Triple Kill in the middle of a party fight"><figcaption>Party fight<small>Triple Kill</small></figcaption></figure></li>
           <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/skill-dome-1440.webp" srcset="assets/shots/skill-dome-800.webp 800w, assets/shots/skill-dome-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A blue skill dome bursting over players in the square"><figcaption>Sacred Gate<small>Skills lighting up the square</small></figcaption></figure></li>
           <li><figure><img loading="lazy" width="1440" height="642" src="assets/shots/red-vs-blue-1440.webp" srcset="assets/shots/red-vs-blue-800.webp 800w, assets/shots/red-vs-blue-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="First Blood at the start of a Red vs Blue match"><figcaption>Red vs Blue<small>First Blood in Club PK</small></figcaption></figure></li>
+          <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/mutant-b3-1440.webp" srcset="assets/shots/mutant-b3-800.webp 800w, assets/shots/mutant-b3-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A red skill beam crossing a dark hall in Mutant B3"><figcaption>Mutant B3<small>Hunting in the dark</small></figcaption></figure></li>
           <li><figure><img loading="lazy" width="1440" height="663" src="assets/shots/yard-duel-1440.webp" srcset="assets/shots/yard-duel-800.webp 800w, assets/shots/yard-duel-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A fire slash arcing across a duel in the Practicing Yard"><figcaption>Practicing Yard<small>One on one</small></figcaption></figure></li>
           <li><figure><img loading="lazy" width="1440" height="648" src="assets/shots/another-world-1440.webp" srcset="assets/shots/another-world-800.webp 800w, assets/shots/another-world-1440.webp 1440w" sizes="(min-width: 1060px) 920px, 88vw" alt="A character and pet facing a giant gorilla on an open field"><figcaption>Another World<small>Hunting with a pet</small></figcaption></figure></li>
         </ul>
@@ -461,19 +504,54 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
   </section>
 
   <section id="start" class="band" aria-labelledby="start-title">
-    <div class="wrap">
-      <p class="kicker">Start playing</p>
-      <h2 id="start-title">Three steps <span>to your first fight.</span></h2>
-      <ol class="steps">
+    <div class="wrap start-grid">
+      <div class="start-head">
+        <p class="kicker">Start playing</p>
+        <h2 id="start-title">Three steps <span>to your first fight.</span></h2>
+      </div>
+      <ol class="steps steps-v">
         <li>
           <h3>Install the game</h3>
           <p data-for="other">On Android, use Google Play or the APK. On iPhone and iPad, use <span data-early="ios">TestFlight</span><span data-live="ios" hidden>the App Store</span>.</p>
           <p data-for="android">Use Google Play. If Google Play does not work on your phone, download the APK.</p>
           <p data-for="ios">Install with <span data-early="ios">TestFlight, Apple's own app for early access</span><span data-live="ios" hidden>the App Store</span>.</p>
-          <div class="row">
-            <a class="btn btn-ghost btn-sm" data-os="android" href="#play-store">Google Play</a>
-            <a class="btn btn-ghost btn-sm" data-os="android" href="#direct-apk">APK</a>
-            <a class="btn btn-ghost btn-sm" data-os="ios" href="#iphone">iPhone / iPad</a>
+          <div id="install" class="guides" tabindex="-1" role="region" aria-label="How to install">
+            <details id="play-store" name="install">
+              <summary>Android: Google Play <small data-early="android">Early access through the Play Store</small><small data-live="android" hidden>Install from the Play Store</small></summary>
+              <div data-early="android">
+                <p>Use the same Google account as your Play Store for both steps. Already invited by email? Go to step 2 with that account.</p>
+                <a class="btn btn-sm" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fbossran-mobile-android-testers%2Fabout" target="_blank" rel="noopener">1. Join the Google group</a>
+                <p>Tap <strong>Join group</strong>, then return here.</p>
+                <a class="btn btn-sm" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fplay.google.com%2Fapps%2Ftesting%2Fnet.bossran.mobile">2. Open Google Play</a>
+                <p>Tap <strong>Become a tester</strong>, then <strong>download it on Google Play</strong> and <strong>Install</strong>.</p>
+                <p>Google Play not working? <a href="#direct-apk">Install with the APK</a>.</p>
+              </div>
+              <div data-live="android" hidden>
+                <a class="btn btn-sm" data-store="android" href="#play-store">Open Google Play</a>
+                <p>Tap <strong>Install</strong>. Google Play not working on your phone? <a href="#direct-apk">Install with the APK</a>.</p>
+              </div>
+            </details>
+            <details id="direct-apk" name="install">
+              <summary>Android: APK <small>Download directly from BossRan</small></summary>
+              <a class="btn btn-sm" href="https://downloads.bossran.net/android/alpha/download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download APK</a>
+              <p>Open the file in <strong>Downloads</strong>. If prompted, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back. Tap <strong>Install</strong>.</p>
+            </details>
+            <details id="iphone" name="install">
+              <summary>iPhone and iPad: <span data-early="ios">TestFlight</span><span data-live="ios" hidden>App Store</span> <small data-early="ios">Apple’s app for installing BossRan Mobile today</small><small data-live="ios" hidden>Install from the App Store</small></summary>
+              <div data-early="ios">
+                <ol>
+                  <li>Install <strong>TestFlight</strong> from the App Store.</li>
+                  <li>On the same device, open the BossRan Mobile invitation. You do not need a code.</li>
+                  <li>When BossRan Mobile appears in TestFlight, tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
+                </ol>
+                <a class="btn btn-sm" href="https://testflight.apple.com/join/b6cz2WRG">Open the invitation</a>
+                <p>If TestFlight shows “Ready To Test”, return to this page in Safari and tap the invitation again. If the “Redeem Code” box is open, tap <strong>Cancel</strong> first.</p>
+              </div>
+              <div data-live="ios" hidden>
+                <a class="btn btn-sm" data-store="ios" href="#iphone">Open the App Store</a>
+                <p>Tap <strong>Get</strong>, then open BossRan Mobile.</p>
+              </div>
+            </details>
           </div>
         </li>
         <li>
@@ -489,45 +567,7 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
         </li>
       </ol>
 
-      <div id="install" class="guides" tabindex="-1" role="region" aria-labelledby="install-title">
-        <h3 id="install-title">How to install</h3>
-        <details id="play-store" name="install">
-          <summary>Android: Google Play <small data-early="android">Early access through the Play Store</small><small data-live="android" hidden>Install from the Play Store</small></summary>
-          <div data-early="android">
-            <p>Use the same Google account as your Play Store for both steps. Already invited by email? Go to step 2 with that account.</p>
-            <a class="btn btn-sm" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fbossran-mobile-android-testers%2Fabout" target="_blank" rel="noopener">1. Join the Google group</a>
-            <p>Tap <strong>Join group</strong>, then return here.</p>
-            <a class="btn btn-sm" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fplay.google.com%2Fapps%2Ftesting%2Fnet.bossran.mobile">2. Open Google Play</a>
-            <p>Tap <strong>Become a tester</strong>, then <strong>download it on Google Play</strong> and <strong>Install</strong>.</p>
-            <p>Google Play not working? <a href="#direct-apk">Install with the APK</a>.</p>
-          </div>
-          <div data-live="android" hidden>
-            <a class="btn btn-sm" data-store="android" href="#play-store">Open Google Play</a>
-            <p>Tap <strong>Install</strong>. Google Play not working on your phone? <a href="#direct-apk">Install with the APK</a>.</p>
-          </div>
-        </details>
-        <details id="direct-apk" name="install">
-          <summary>Android: APK <small>Download directly from BossRan</small></summary>
-          <a class="btn btn-sm" href="https://downloads.bossran.net/android/alpha/download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download APK</a>
-          <p>Open the file in <strong>Downloads</strong>. If prompted, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back. Tap <strong>Install</strong>.</p>
-        </details>
-        <details id="iphone" name="install">
-          <summary>iPhone and iPad: <span data-early="ios">TestFlight</span><span data-live="ios" hidden>App Store</span> <small data-early="ios">Apple’s app for installing BossRan Mobile today</small><small data-live="ios" hidden>Install from the App Store</small></summary>
-          <div data-early="ios">
-            <ol>
-              <li>Install <strong>TestFlight</strong> from the App Store.</li>
-              <li>On the same device, open the BossRan Mobile invitation. You do not need a code.</li>
-              <li>When BossRan Mobile appears in TestFlight, tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
-            </ol>
-            <a class="btn btn-sm" href="https://testflight.apple.com/join/b6cz2WRG">Open the invitation</a>
-            <p>If TestFlight shows “Ready To Test”, return to this page in Safari and tap the invitation again. If the “Redeem Code” box is open, tap <strong>Cancel</strong> first.</p>
-          </div>
-          <div data-live="ios" hidden>
-            <a class="btn btn-sm" data-store="ios" href="#iphone">Open the App Store</a>
-            <p>Tap <strong>Get</strong>, then open BossRan Mobile.</p>
-          </div>
-        </details>
-      </div>
+      
     </div>
   </section>
 
@@ -618,20 +658,23 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap foot">
     <a class="brand" href="#top" aria-label="BossRan Mobile home"><img src="assets/logo.png" width="1111" height="376" alt="BossRan Mobile" loading="lazy"></a>
-    <nav aria-label="Footer">
-      <a href="#start">Play</a>
-      <a href="#faq">Player help</a>
-      <a href="privacy.html">Privacy policy</a>
-      <a href="mailto:support@bossran.net">support@bossran.net</a>
-      <a href="https://discord.gg/xVfgwdGqQV" target="_blank" rel="noopener noreferrer">Discord</a>
-      <a href="https://www.facebook.com/groups/bossranmobile" target="_blank" rel="noopener noreferrer">Facebook Group</a>
-      <a href="https://www.facebook.com/bossran.mobile" target="_blank" rel="noopener noreferrer">Facebook Page</a>
-      <a href="https://bossran.net/">BossRan PC</a>
-    </nav>
-    <p>© 2026 BossRan Mobile. RAN Online and its characters and art belong to their respective owners. BossRan is an independent team and is not affiliated with the original publishers.</p>
-    <p>Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone, iPad and TestFlight are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+    <div class="foot-links">
+      <nav aria-label="Footer">
+        <a href="#start">Play</a>
+        <a href="#faq">Player help</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="https://bossran.net/">BossRan PC</a>
+      </nav>
+      <nav aria-label="Community and support">
+        <a href="https://discord.gg/xVfgwdGqQV" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="https://www.facebook.com/bossran.mobile" target="_blank" rel="noopener noreferrer">Facebook Page</a>
+        <a href="https://www.facebook.com/groups/bossranmobile" target="_blank" rel="noopener noreferrer">Facebook Group</a>
+        <a href="mailto:support@bossran.net">support@bossran.net</a>
+      </nav>
+    </div>
+    <p class="legal">© 2026 BossRan Mobile. RAN Online and its characters and art belong to their respective owners. BossRan is an independent team and is not affiliated with the original publishers. Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone, iPad and TestFlight are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
   </div>
 </footer>
 
@@ -680,7 +723,7 @@ openLinkedDetails(location.hash);
   const time = ph({ hour: 'numeric', minute: '2-digit' });
   const longDate = ph({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   document.querySelectorAll('[data-open="date"]').forEach(el => { el.textContent = date; });
-  document.querySelectorAll('[data-open="when"]').forEach(el => { el.textContent = 'Doors open ' + ph({ weekday: 'long', month: 'long', day: 'numeric' }) + ' · ' + time + ' Philippine time'; });
+  document.querySelectorAll('[data-open="when"]').forEach(el => { el.innerHTML = '<span class="wide-only">Doors open </span>' + ph({ weekday: 'long', month: 'long', day: 'numeric' }) + ' · ' + time + ' Philippine time'; });
   document.querySelectorAll('[data-open="when-long"]').forEach(el => { el.textContent = longDate + ' at ' + time + ' Philippine time'; });
 
   // Players abroad: show the opening in their own time too.
@@ -828,32 +871,22 @@ document.querySelectorAll('[data-show]').forEach(show => {
   paintPos();
 });
 
-// Phone loop in the Gameplay section: starts when it scrolls into view.
-const loop = document.getElementById('loop');
-const clipControl = document.getElementById('clip-control');
-function updateClipControl() { clipControl.textContent = loop.paused ? 'Play gameplay' : 'Pause gameplay'; }
-function playClip() {
-  if (!loop.hasAttribute('src')) loop.src = loop.dataset.src;
-  loop.play().catch(updateClipControl);
+// One video player: the cover shows a play button; the chips under it switch between videos.
+const mainVideo = document.getElementById('main-video');
+const bigPlay = document.querySelector('.theater .big-play');
+const reel = [...document.querySelectorAll('.reel button')];
+function startVideo(chip) {
+  if (mainVideo.getAttribute('src') !== chip.dataset.video) mainVideo.src = chip.dataset.video;
+  mainVideo.controls = true;
+  bigPlay.hidden = true;
+  mainVideo.play();
 }
-loop.addEventListener('play', updateClipControl);
-loop.addEventListener('pause', updateClipControl);
-clipControl.addEventListener('click', () => { if (loop.paused) playClip(); else loop.pause(); });
-updateClipControl();
-clipControl.hidden = false;
-if (!reduceMotion && !navigator.connection?.saveData) {
-  const seen = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) { playClip(); seen.disconnect(); }
-  }, { threshold: .25 });
-  seen.observe(loop);
-}
-
-// Videos: big play button over the poster, then the native controls take over (with sound). One plays at a time.
-const players = [...document.querySelectorAll('.player')].map(box => ({ video: box.querySelector('video'), button: box.querySelector('.big-play') }));
-players.forEach(({ video, button }) => {
-  button.addEventListener('click', () => { video.play(); });
-  video.addEventListener('play', () => { button.hidden = true; players.forEach(o => { if (o.video !== video) o.video.pause(); }); });
-});
+bigPlay.addEventListener('click', () => startVideo(reel.find(c => c.getAttribute('aria-pressed') === 'true')));
+reel.forEach(chip => chip.addEventListener('click', () => {
+  reel.forEach(c => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'));
+  mainVideo.poster = chip.dataset.poster;
+  startVideo(chip);
+}));
 
 // Player activity: assets/stats.json is refreshed every hour; the hourly query key keeps Cloudflare's copy fresh.
 (async () => {
