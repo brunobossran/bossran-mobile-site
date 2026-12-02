@@ -115,6 +115,14 @@ h2 span { color: var(--gold); }
 .play-more a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--gold-soft); text-decoration: none; }
 .play-more a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .play-more svg { width: 18px; height: 18px; }
+/* The visitor's own phone decides which install buttons show (data-device is set in the head). */
+[data-device="android"] [data-os="ios"], [data-device="ios"] [data-os="android"] { display: none; }
+[data-device="android"] .play .store, [data-device="ios"] .play .store { grid-column: 1 / -1; }
+[data-device="android"] .play .store img, [data-device="ios"] .play .store img { height: 56px; }
+[data-for="android"], [data-for="ios"] { display: none; }
+[data-device="android"] [data-for="android"], [data-device="ios"] [data-for="ios"] { display: block; }
+[data-device="android"] [data-for="other"], [data-device="ios"] [data-for="other"] { display: none; }
+[hidden] { display: none !important; }
 
 .hero-stats { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; margin-top: 10px; padding: 8px 0; color: var(--text-2); font-size: 14px; text-decoration: none; }
 .hero-stats b { color: var(--gold); font: 700 20px/1 var(--display); font-variant-numeric: tabular-nums; }
@@ -164,7 +172,6 @@ section.raised { background: var(--ground-2); }
 .said li { padding: 16px 0; border-top: 1px solid var(--line); }
 .said b { display: block; color: var(--text); font: 700 24px/1.15 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .said p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
-.said-note { margin: 10px 0 0; color: var(--faint); font-size: 13px; }
 
 .player { position: relative; max-width: 980px; margin: 40px auto 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #000; }
 .player video { width: 100%; aspect-ratio: 16 / 9; background: #000; }
@@ -172,7 +179,11 @@ section.raised { background: var(--ground-2); }
 .player .big-play span { display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; border-radius: 50%; background: var(--red); box-shadow: 0 10px 40px rgba(226, 52, 38, .55), 0 0 0 8px rgba(226, 52, 38, .22); transition: transform .15s; }
 .player .big-play:hover span { transform: scale(1.06); }
 .player .big-play svg { width: 34px; height: 34px; margin-left: 5px; color: #fff; }
-.player-cap { max-width: 980px; margin: 10px auto 0; color: var(--faint); font-size: 13px; }
+.players { display: grid; gap: 26px 22px; margin: 40px 0 0; }
+.players figure { margin: 0; min-width: 0; }
+.players .player { margin: 0; max-width: none; }
+.players figcaption { margin-top: 10px; color: var(--faint); font-size: 13px; }
+@media (min-width: 860px) { .players { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Slideshows: native sideways scrollers with snap, arrows and keyboard */
 .show { margin-top: 28px; }
@@ -248,7 +259,7 @@ section.raised { background: var(--ground-2); }
 footer { border-top: 1px solid var(--line); padding: 32px 0 calc(44px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 13px; }
 footer .brand img { height: 44px; width: auto; margin-bottom: 18px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 12px; }
-footer nav a { display: inline-flex; align-items: center; min-height: 36px; color: var(--text); text-decoration: none; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
 footer nav a:hover { color: var(--gold); }
 footer p { margin: 0 0 6px; max-width: 80ch; }
 
@@ -259,6 +270,9 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
   .hero-art img.on { animation: none; }
 }
 </style>
+<link rel="canonical" href="https://mobile.bossran.net/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"BossRan Mobile","url":"https://mobile.bossran.net/","image":"https://mobile.bossran.net/assets/share-grand-opening.jpg","description":"BossRan / BabyRan gameplay on Android, iPhone and iPad.","genre":"MMORPG","gamePlatform":["Android","iOS"],"operatingSystem":"Android 8 or newer, iOS 16 or newer","applicationCategory":"Game","datePublished":"2026-12-04"}</script>
+<script>document.documentElement.dataset.device=/Android/i.test(navigator.userAgent)?'android':(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?'ios':'other';</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -315,10 +329,10 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
 
         <div class="play" id="play">
           <a class="btn" href="https://accounts-mobile.bossran.net/login">Sign in with Apple or Google</a>
-          <a class="store" href="#play-store" aria-label="Get it on Google Play: how to install"><img width="564" height="168" src="assets/badge-googleplay.png" alt="Get it on Google Play"></a>
-          <a class="store" href="https://testflight.apple.com/join/b6cz2WRG" aria-label="Download for iPhone or iPad with TestFlight"><img width="120" height="40" src="assets/badge-appstore.svg" alt="Download on the App Store"></a>
+          <a class="store" data-os="android" data-store="android" href="#play-store" aria-label="Get it on Google Play: how to install"><img width="564" height="168" src="assets/badge-googleplay.png" alt="Get it on Google Play"></a>
+          <a class="store" data-os="ios" data-store="ios" href="https://testflight.apple.com/join/b6cz2WRG" aria-label="Download for iPhone or iPad with TestFlight"><img width="120" height="40" src="assets/badge-appstore.svg" alt="Download on the App Store"></a>
           <p class="play-more">
-            <a href="https://downloads.bossran.net/android/alpha/download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download APK</a>
+            <a data-os="android" href="https://downloads.bossran.net/android/alpha/download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download APK</a>
             <a href="#start">How to install</a>
           </p>
         </div>
@@ -351,20 +365,30 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
           <p class="kicker">Gameplay</p>
           <h2 id="gameplay-title">The full game, <span>in your hands.</span></h2>
           <ul class="said">
-            <li><b>It feels like 2009 again</b><p>The schools, classes and skills you remember, with the wars that made them matter.</p></li>
+            <li><b>The BossRan you know</b><p>The same skills, items and wars as BossRan and BabyRan on PC.</p></li>
             <li><b>It looks like PC</b><p>The full 3D world on your screen, with graphics settings from Smooth to High for your phone.</p></li>
             <li><b>Play it anywhere</b><p>Android phones, iPhone and iPad. Touch controls you can move and resize.</p></li>
             <li><b>The music that takes you back</b><p>The map music and sound effects you grew up with.</p></li>
           </ul>
-          <p class="said-note">Headlines are what our players told us.</p>
         </div>
       </div>
 
-      <div class="player">
-        <video id="gameplay-video" src="assets/gameplay-cw.mp4" poster="assets/gameplay-cw.jpg" preload="none" playsinline controls aria-label="BossRan Mobile Club War gameplay"></video>
-        <button class="big-play" type="button" id="gameplay-play" aria-label="Play the Club War gameplay video"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>
+      <div class="players">
+        <figure>
+          <div class="player">
+            <video id="trailer-video" src="assets/trailer.mp4" poster="assets/trailer.jpg" preload="none" playsinline controls aria-label="BossRan Mobile Grand Opening trailer"></video>
+            <button class="big-play" type="button" aria-label="Play the Grand Opening trailer"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>
+          </div>
+          <figcaption>Grand Opening trailer, cut from our players' clips.</figcaption>
+        </figure>
+        <figure>
+          <div class="player">
+            <video id="gameplay-video" src="assets/gameplay-cw.mp4" poster="assets/gameplay-cw.jpg" preload="none" playsinline controls aria-label="BossRan Mobile Club War gameplay"></video>
+            <button class="big-play" type="button" aria-label="Play the Club War gameplay video"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></button>
+          </div>
+          <figcaption>Club War, recorded on a phone.</figcaption>
+        </figure>
       </div>
-      <p class="player-cap">Club War, recorded on a phone.</p>
 
       <div class="show" data-show data-auto="6000">
         <div class="show-head">
@@ -443,10 +467,13 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
       <ol class="steps">
         <li>
           <h3>Install the game</h3>
-          <p>On Android, use Google Play or the APK. On iPhone and iPad, use TestFlight.</p>
+          <p data-for="other">On Android, use Google Play or the APK. On iPhone and iPad, use <span data-early="ios">TestFlight</span><span data-live="ios" hidden>the App Store</span>.</p>
+          <p data-for="android">Use Google Play. If Google Play does not work on your phone, download the APK.</p>
+          <p data-for="ios">Install with <span data-early="ios">TestFlight, Apple's own app for early access</span><span data-live="ios" hidden>the App Store</span>.</p>
           <div class="row">
-            <a class="btn btn-ghost btn-sm" href="#play-store">Android</a>
-            <a class="btn btn-ghost btn-sm" href="#iphone">iPhone / iPad</a>
+            <a class="btn btn-ghost btn-sm" data-os="android" href="#play-store">Google Play</a>
+            <a class="btn btn-ghost btn-sm" data-os="android" href="#direct-apk">APK</a>
+            <a class="btn btn-ghost btn-sm" data-os="ios" href="#iphone">iPhone / iPad</a>
           </div>
         </li>
         <li>
@@ -465,13 +492,19 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
       <div id="install" class="guides" tabindex="-1" role="region" aria-labelledby="install-title">
         <h3 id="install-title">How to install</h3>
         <details id="play-store" name="install">
-          <summary>Android: Google Play <small>Early access through the Play Store</small></summary>
-          <p>Use the same Google account as your Play Store for both steps. Already invited by email? Go to step 2 with that account.</p>
-          <a class="btn btn-sm" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fbossran-mobile-android-testers%2Fabout" target="_blank" rel="noopener">1. Join the Google group</a>
-          <p>Tap <strong>Join group</strong>, then return here.</p>
-          <a class="btn btn-sm" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fplay.google.com%2Fapps%2Ftesting%2Fnet.bossran.mobile">2. Open Google Play</a>
-          <p>Tap <strong>Become a tester</strong>, then <strong>download it on Google Play</strong> and <strong>Install</strong>.</p>
-          <p>Google Play not working? <a href="#direct-apk">Install with the APK</a>.</p>
+          <summary>Android: Google Play <small data-early="android">Early access through the Play Store</small><small data-live="android" hidden>Install from the Play Store</small></summary>
+          <div data-early="android">
+            <p>Use the same Google account as your Play Store for both steps. Already invited by email? Go to step 2 with that account.</p>
+            <a class="btn btn-sm" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fbossran-mobile-android-testers%2Fabout" target="_blank" rel="noopener">1. Join the Google group</a>
+            <p>Tap <strong>Join group</strong>, then return here.</p>
+            <a class="btn btn-sm" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fplay.google.com%2Fapps%2Ftesting%2Fnet.bossran.mobile">2. Open Google Play</a>
+            <p>Tap <strong>Become a tester</strong>, then <strong>download it on Google Play</strong> and <strong>Install</strong>.</p>
+            <p>Google Play not working? <a href="#direct-apk">Install with the APK</a>.</p>
+          </div>
+          <div data-live="android" hidden>
+            <a class="btn btn-sm" data-store="android" href="#play-store">Open Google Play</a>
+            <p>Tap <strong>Install</strong>. Google Play not working on your phone? <a href="#direct-apk">Install with the APK</a>.</p>
+          </div>
         </details>
         <details id="direct-apk" name="install">
           <summary>Android: APK <small>Download directly from BossRan</small></summary>
@@ -479,14 +512,20 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
           <p>Open the file in <strong>Downloads</strong>. If prompted, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back. Tap <strong>Install</strong>.</p>
         </details>
         <details id="iphone" name="install">
-          <summary>iPhone and iPad: TestFlight <small>Apple’s app for installing BossRan Mobile today</small></summary>
-          <ol>
-            <li>Install <strong>TestFlight</strong> from the App Store.</li>
-            <li>On the same device, open the BossRan Mobile invitation. You do not need a code.</li>
-            <li>When BossRan Mobile appears in TestFlight, tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
-          </ol>
-          <a class="btn btn-sm" href="https://testflight.apple.com/join/b6cz2WRG">Open the invitation</a>
-          <p>If TestFlight shows “Ready To Test”, return to this page in Safari and tap the invitation again. If the “Redeem Code” box is open, tap <strong>Cancel</strong> first.</p>
+          <summary>iPhone and iPad: <span data-early="ios">TestFlight</span><span data-live="ios" hidden>App Store</span> <small data-early="ios">Apple’s app for installing BossRan Mobile today</small><small data-live="ios" hidden>Install from the App Store</small></summary>
+          <div data-early="ios">
+            <ol>
+              <li>Install <strong>TestFlight</strong> from the App Store.</li>
+              <li>On the same device, open the BossRan Mobile invitation. You do not need a code.</li>
+              <li>When BossRan Mobile appears in TestFlight, tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
+            </ol>
+            <a class="btn btn-sm" href="https://testflight.apple.com/join/b6cz2WRG">Open the invitation</a>
+            <p>If TestFlight shows “Ready To Test”, return to this page in Safari and tap the invitation again. If the “Redeem Code” box is open, tap <strong>Cancel</strong> first.</p>
+          </div>
+          <div data-live="ios" hidden>
+            <a class="btn btn-sm" data-store="ios" href="#iphone">Open the App Store</a>
+            <p>Tap <strong>Get</strong>, then open BossRan Mobile.</p>
+          </div>
         </details>
       </div>
     </div>
@@ -526,6 +565,12 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
         <details><summary>When is the Grand Opening?</summary>
           <p><span data-open="when-long">Friday, December 4, 2026</span>. <a href="#start">Install the game</a> and sign in before then so you are ready when the doors open.</p>
         </details>
+        <details id="reset"><summary>What happens to my character at the Grand Opening?</summary>
+          <p>Everything resets. All characters, levels, items, gold and EP from before the Grand Opening are cleared, and everyone starts from zero on December 4.</p>
+        </details>
+        <details id="requirements"><summary>Will it run on my phone?</summary>
+          <p>Android 8 or newer on a 64-bit phone, or an iPhone or iPad with iOS 16 or newer. 4 GB of memory or more is best. Keep about 12 GB of storage free for the game files.</p>
+        </details>
         <details><summary>How do I open my account panel?</summary>
           <p><a href="https://accounts-mobile.bossran.net/login">Sign in</a> with the same Apple or Google account you use in BossRan to see your characters and EP.</p>
         </details>
@@ -559,9 +604,9 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
           <p>Cannot access your original sign-in? <a href="mailto:support@bossran.net">Contact support</a>.</p>
         </details>
         <details><summary>Do I need an invite to install?</summary>
-          <p>No. On Android, <a href="#play-store">join through Google Play</a> or <a href="#direct-apk">download the APK</a>. On iPhone or iPad, <a href="#iphone">install with TestFlight</a>.</p>
+          <p>No. On Android, <a href="#play-store"><span data-early="android">join through Google Play</span><span data-live="android" hidden>install from Google Play</span></a> or <a href="#direct-apk">download the APK</a>. On iPhone or iPad, <a href="#iphone">install <span data-early="ios">with TestFlight</span><span data-live="ios" hidden>from the App Store</span></a>.</p>
         </details>
-        <details><summary>Google Play opens a blank panel or says I’m ineligible. What do I do?</summary>
+        <details data-early="android"><summary>Google Play opens a blank panel or says I’m ineligible. What do I do?</summary>
           <p>Close the panel and tap your Play Store profile picture to check the full email address. Select the account you used for the Google group or invitation, then reopen step 2 and choose the same account. Or <a href="#direct-apk">install the APK</a>, which needs no group.</p>
         </details>
         <details><summary>How do I contact you?</summary>
@@ -595,6 +640,23 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
 const OPENING = new Date('2026-12-04T18:00:00+08:00');   // Friday 4 December 2026, 6:00 PM Philippine time
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// STORE LAUNCH SWITCH. Leave a line empty while that phone is still on early access (Google group / TestFlight).
+// When Google or Apple approves the app, paste its store page address here and publish: the buttons open the store,
+// "How to install" becomes one step, and the group / TestFlight instructions for that phone disappear.
+const STORE = {
+  android: '',   // e.g. 'https://play.google.com/store/apps/details?id=net.bossran.mobile'
+  ios: '',       // e.g. 'https://apps.apple.com/app/id6825182910'
+};
+for (const os of ['android', 'ios']) {
+  if (!STORE[os]) continue;
+  document.querySelectorAll('[data-store="' + os + '"]').forEach(a => {
+    a.href = STORE[os]; a.target = '_blank'; a.rel = 'noopener';
+    if (a.classList.contains('store')) a.setAttribute('aria-label', os === 'android' ? 'Get it on Google Play' : 'Download on the App Store');
+  });
+  document.querySelectorAll('[data-early="' + os + '"]').forEach(e => { e.hidden = true; });
+  document.querySelectorAll('[data-live="' + os + '"]').forEach(e => { e.hidden = false; });
+}
 
 // Old links (app, Discord guide, earlier posts) keep working under their new names.
 const OLD_LINKS = { '#test': '#play', '#signup': '#play', '#android-beta': '#install', '#play-beta': '#play-store', '#teaser': '#gameplay', '#posters': '#community', '#stats': '#activity', '#schools': '#gameplay', '#gallery': '#screenshots' };
@@ -786,11 +848,12 @@ if (!reduceMotion && !navigator.connection?.saveData) {
   seen.observe(loop);
 }
 
-// Club War video: big play button over the poster, then the native controls take over (with sound).
-const gameplayVideo = document.getElementById('gameplay-video');
-const gameplayPlay = document.getElementById('gameplay-play');
-gameplayPlay.addEventListener('click', () => { gameplayVideo.play(); });
-gameplayVideo.addEventListener('play', () => { gameplayPlay.hidden = true; });
+// Videos: big play button over the poster, then the native controls take over (with sound). One plays at a time.
+const players = [...document.querySelectorAll('.player')].map(box => ({ video: box.querySelector('video'), button: box.querySelector('.big-play') }));
+players.forEach(({ video, button }) => {
+  button.addEventListener('click', () => { video.play(); });
+  video.addEventListener('play', () => { button.hidden = true; players.forEach(o => { if (o.video !== video) o.video.pause(); }); });
+});
 
 // Player activity: assets/stats.json is refreshed every hour; the hourly query key keeps Cloudflare's copy fresh.
 (async () => {
