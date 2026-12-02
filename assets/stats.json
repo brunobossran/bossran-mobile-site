@@ -28,13 +28,13 @@
    "date": "2026-11-12",
    "new_players": 763,
    "players": 2330,
-   "new_characters": 1186
+   "new_characters": 1185
   },
   {
    "date": "2026-11-13",
    "new_players": 655,
    "players": 2574,
-   "new_characters": 1134
+   "new_characters": 1133
   },
   {
    "date": "2026-11-14",
@@ -82,7 +82,7 @@
    "date": "2026-11-21",
    "new_players": 572,
    "players": 3566,
-   "new_characters": 839
+   "new_characters": 838
   },
   {
    "date": "2026-11-22",
@@ -94,7 +94,7 @@
    "date": "2026-11-23",
    "new_players": 1404,
    "players": 5159,
-   "new_characters": 1881
+   "new_characters": 1880
   },
   {
    "date": "2026-11-24",
@@ -112,7 +112,7 @@
    "date": "2026-11-26",
    "new_players": 762,
    "players": 5202,
-   "new_characters": 1444
+   "new_characters": 1443
   },
   {
    "date": "2026-11-27",
@@ -130,13 +130,13 @@
    "date": "2026-11-29",
    "new_players": 517,
    "players": 5058,
-   "new_characters": 1120
+   "new_characters": 1119
   },
   {
    "date": "2026-11-30",
    "new_players": 423,
    "players": 4450,
-   "new_characters": 828
+   "new_characters": 827
   },
   {
    "date": "2026-12-01",
@@ -148,7 +148,7 @@
  "classes": [
   {
    "name": "Extreme",
-   "count": 9924
+   "count": 9930
   },
   {
    "name": "Gunner",
@@ -156,41 +156,41 @@
   },
   {
    "name": "Archer",
-   "count": 4651
+   "count": 4656
   },
   {
    "name": "Swordsman",
-   "count": 4391
+   "count": 4398
   },
   {
    "name": "Brawler",
-   "count": 3659
+   "count": 3663
   },
   {
    "name": "Shaman",
-   "count": 1994
+   "count": 1997
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 13371
+   "count": 13404
   },
   {
    "name": "Mystic Peak",
-   "count": 8929
+   "count": 8933
   },
   {
    "name": "Phoenix",
-   "count": 7419
+   "count": 7407
   }
  ],
- "updated": "2026-12-02T20:20:08+08:00",
- "testers": 17816,
- "characters": 29719,
+ "updated": "2026-12-02T21:20:12+08:00",
+ "testers": 17830,
+ "characters": 29744,
  "today": {
   "date": "2026-12-02",
-  "new_players": 227,
-  "players": 3938
+  "new_players": 241,
+  "players": 4106
  }
 }
