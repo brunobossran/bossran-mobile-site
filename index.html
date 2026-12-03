@@ -463,7 +463,7 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
             <a class="tile" href="https://accounts-mobile.bossran.net/login"><svg aria-hidden="true"><use href="#i-user"/></svg>Login</a>
             <a class="tile" data-topup href="https://accounts-mobile.bossran.net/login"><svg aria-hidden="true"><use href="#i-coin"/></svg>Top up<small class="soon">Soon</small></a>
           </div>
-          <p class="play-more"><a href="#install">How to install</a></p>
+          <p class="play-more"><a href="#install">How to install</a><a href="#topup">How to top up</a></p>
         </div>
 
         <a class="hero-stats" id="hero-stats" href="#activity" hidden>
@@ -655,12 +655,21 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
         </details>
         <details id="reset"><summary>What happens to my character at the Grand Opening?</summary>
           <p>Your account stays, so you sign in the same way as before. Everything else resets: all characters, levels, items, gold and EP from before the Grand Opening are cleared, and everyone starts from zero on December 4.</p>
+          <p>EP you bought with a top-up is the one exception: you get all of it back after the reset, even if you already spent it.</p>
+        </details>
+        <details id="topup"><summary>How do I top up EP?</summary>
+          <ol>
+            <li>Tap <a href="https://bossran.ran-pay.com" target="_blank" rel="noopener">Top up</a> and log in with your game username and password. Type the password in small letters.</li>
+            <li>Pick an amount and pay with QR Ph (GCash, Maya or any bank app) or InstaPay. &#8369;1 = 1 EP, from &#8369;20.</li>
+            <li>Open <b>My Topup Codes</b>, tap <b>Redeem</b>, then <b>Redeem code</b>. The EP is added to your account right away.</li>
+          </ol>
+          <p>Top-ups pause while the game is closed for maintenance.</p>
         </details>
         <details id="requirements"><summary>Will it run on my phone?</summary>
           <p>Android 8 or newer on a 64-bit phone, or an iPhone or iPad with iOS 16 or newer. 4 GB of memory or more is best. Keep about 12 GB of storage free for the game files.</p>
         </details>
         <details><summary>How do I open my account panel?</summary>
-          <p><a href="https://accounts-mobile.bossran.net/login">Sign in</a> with the same Apple or Google account you use in BossRan to see your characters and EP.</p>
+          <p><a href="https://accounts-mobile.bossran.net/login">Sign in</a> with your game username and password, or the Apple or Google account you use in BossRan, to see your characters and EP.</p>
         </details>
         <details id="create-game-account"><summary>Create a game account</summary>
           <p>For new players who want to make their first BossRan login.</p>
@@ -751,9 +760,10 @@ for (const os of ['android', 'ios']) {
 
 // TOP-UP SWITCH. While this is empty, the Top up buttons open the account page and show a small "Soon" tag.
 // When top-ups are open, paste the top-up page address here and publish: the tag goes away and the buttons open it.
-const TOPUP = '';
+// 3 Dec 2026, Joshua: "link it now" -> RAN Pay portal (game username + password, QR Ph / InstaPay).
+const TOPUP = 'https://bossran.ran-pay.com';
 if (TOPUP) document.querySelectorAll('[data-topup]').forEach(a => {
-  a.href = TOPUP;
+  a.href = TOPUP; a.target = '_blank'; a.rel = 'noopener';
   const soon = a.querySelector('.soon'); if (soon) soon.hidden = true;
 });
 
