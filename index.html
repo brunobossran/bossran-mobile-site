@@ -107,7 +107,6 @@ h2 span { color: var(--gold); }
 
 /* Sign-in and downloads */
 .play { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(100%, 340px); margin: 24px auto 0; align-items: center; scroll-margin-top: 90px; }
-.play .btn { grid-column: 1 / -1; }
 .store { display: flex; align-items: center; justify-content: center; min-height: 48px; }
 .store img { height: 46px; width: auto; }
 .store:hover img { filter: brightness(1.15); }
@@ -117,8 +116,6 @@ h2 span { color: var(--gold); }
 .play-more svg { width: 18px; height: 18px; }
 /* The visitor's own phone decides which install buttons show (data-device is set in the head). */
 [data-device="android"] [data-os="ios"], [data-device="ios"] [data-os="android"] { display: none; }
-[data-device="android"] .play .store, [data-device="ios"] .play .store { grid-column: 1 / -1; }
-[data-device="android"] .play .store img, [data-device="ios"] .play .store img { height: 56px; }
 [data-for="android"], [data-for="ios"] { display: none; }
 [data-device="android"] [data-for="android"], [data-device="ios"] [data-for="ios"] { display: block; }
 [data-device="android"] [data-for="other"], [data-device="ios"] [data-for="other"] { display: none; }
@@ -263,7 +260,6 @@ footer p { margin: 0 0 6px; max-width: 80ch; }
   .count span { font-size: 11px; }
   .count-when { margin-top: 8px; font-size: 14px; }
   .play { margin-top: 16px; gap: 8px 12px; }
-  [data-device="android"] .play .store img, [data-device="ios"] .play .store img { height: 50px; }
   .hero-stats { margin-top: 2px; }
   .hero-dots { position: absolute; top: 4px; right: 4px; margin: 0; gap: 0; }
 }
@@ -344,6 +340,49 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
   .foot .legal { grid-column: 1 / -1; margin-top: 8px; }
 }
 
+/* ===== Login, Top up, Download: easy to find, 3 Dec ===== */
+.hdr-acts { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.hdr-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 7px; color: var(--text); font: 600 14px/1 var(--label); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.hdr-link:hover { color: var(--gold); }
+.hdr-link svg { display: none; width: 18px; height: 18px; color: var(--gold); }
+.hdr .btn { margin-left: 6px; padding: 0 12px; white-space: nowrap; }
+.hdr .btn svg { display: none; width: 18px; height: 18px; }
+@media (max-width: 379px) { .hdr .brand img { height: 32px; } .hdr .wrap { gap: 8px; } .hdr-link { padding: 0 5px; font-size: 13px; } .hdr .btn { padding: 0 10px; font-size: 14px; } }
+@media (min-width: 860px) {
+  .hdr nav { margin-left: auto; }
+  .hdr-acts { margin-left: 10px; gap: 8px; padding-left: 18px; border-left: 1px solid var(--line); }
+  .hdr-link { padding: 0 8px; }
+  .hdr-link svg, .hdr .btn svg { display: block; }
+  .hdr .btn { margin-left: 6px; padding: 0 18px; }
+}
+
+.play { display: block; width: min(100%, 440px); }
+.get { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; }
+.get .store { min-height: 50px; }
+.get .store img { height: 50px; }
+.btn-gold { background: var(--gold); color: #1a1206; font-weight: 700; box-shadow: 0 10px 30px rgba(247, 196, 72, .22), inset 0 2px 0 rgba(255, 255, 255, .45); }
+.get .btn { min-height: 50px; padding: 0 20px; }
+.acct { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.tile { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 10px; background: rgba(13, 10, 7, .6); border: 1px solid var(--line-strong); border-radius: 6px; color: var(--text); font: 600 16px/1 var(--label); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.tile:hover { border-color: var(--gold); color: var(--gold-soft); }
+.tile svg { flex: none; width: 20px; height: 20px; color: var(--gold); }
+.soon { padding: 3px 6px 2px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--gold-soft); font: 600 11px/1 var(--label); letter-spacing: .14em; }
+.play-more { margin: 2px 0 0; }
+/* On a phone the page already knows which store it needs: two equal buttons per row. */
+[data-device="android"] .play, [data-device="ios"] .play { width: min(100%, 344px); }
+[data-device="android"] .get { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-device="android"] .get .store img, [data-device="ios"] .get .store img { width: 100%; height: auto; max-height: 52px; object-fit: contain; }
+[data-device="android"] .get .btn { padding: 0 8px; font-size: 16px; gap: 6px; }
+[data-device="ios"] .get .store img { width: auto; height: 52px; }
+@media (min-width: 860px) {
+  .play, [data-device="android"] .play, [data-device="ios"] .play { width: fit-content; max-width: 100%; }
+  .get { flex-wrap: nowrap; justify-content: flex-start; }
+  .get .store { min-height: 46px; }
+  .get .store img { height: 46px; }
+  .get .btn { min-height: 46px; padding: 0 16px; white-space: nowrap; }
+  .play-more { justify-content: flex-start; }
+}
+
 @media (min-width: 760px) { :root { --gutter: 24px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -363,6 +402,8 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
     <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-13v8m-4-4h8"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
   </defs>
@@ -377,7 +418,11 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
       <a href="#community">Community</a>
       <a href="#faq">Help</a>
     </nav>
-    <a class="btn" href="#start">Play</a>
+    <div class="hdr-acts">
+      <a class="hdr-link" href="https://accounts-mobile.bossran.net/login"><svg aria-hidden="true"><use href="#i-user"/></svg>Login</a>
+      <a class="hdr-link" data-topup href="https://accounts-mobile.bossran.net/login"><svg aria-hidden="true"><use href="#i-coin"/></svg>Top up</a>
+      <a class="btn" id="hdr-download" href="#start"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
+    </div>
   </div>
 </header>
 
@@ -409,13 +454,16 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
         <p class="open-now" id="open-now" hidden>Now open. See you in game.</p>
 
         <div class="play" id="play">
-          <a class="btn" href="https://accounts-mobile.bossran.net/login">Sign in with Apple or Google</a>
-          <a class="store" data-os="android" data-store="android" href="#play-store" aria-label="Get it on Google Play: how to install"><img width="564" height="168" src="assets/badge-googleplay.png" alt="Get it on Google Play"></a>
-          <a class="store" data-os="ios" data-store="ios" href="https://testflight.apple.com/join/b6cz2WRG" aria-label="Download for iPhone or iPad with TestFlight"><img width="120" height="40" src="assets/badge-appstore.svg" alt="Download on the App Store"></a>
-          <p class="play-more">
-            <a data-os="android" href="https://downloads.bossran.net/android/alpha/download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download APK</a>
-            <a href="#install">How to install</a>
-          </p>
+          <div class="get">
+            <a class="store" data-os="android" data-store="android" href="#play-store" aria-label="Get it on Google Play: how to install"><img width="564" height="168" src="assets/badge-googleplay.png" alt="Get it on Google Play"></a>
+            <a class="store" data-os="ios" data-store="ios" href="https://testflight.apple.com/join/b6cz2WRG" aria-label="Download for iPhone or iPad with TestFlight"><img width="120" height="40" src="assets/badge-appstore.svg" alt="Download on the App Store"></a>
+            <a class="btn btn-gold" data-os="android" href="https://downloads.bossran.net/android/alpha/download.html"><svg aria-hidden="true"><use href="#i-down"/></svg>Download APK</a>
+          </div>
+          <div class="acct">
+            <a class="tile" href="https://accounts-mobile.bossran.net/login"><svg aria-hidden="true"><use href="#i-user"/></svg>Login</a>
+            <a class="tile" data-topup href="https://accounts-mobile.bossran.net/login"><svg aria-hidden="true"><use href="#i-coin"/></svg>Top up<small class="soon">Soon</small></a>
+          </div>
+          <p class="play-more"><a href="#install">How to install</a></p>
         </div>
 
         <a class="hero-stats" id="hero-stats" href="#activity" hidden>
@@ -699,6 +747,23 @@ for (const os of ['android', 'ios']) {
   });
   document.querySelectorAll('[data-early="' + os + '"]').forEach(e => { e.hidden = true; });
   document.querySelectorAll('[data-live="' + os + '"]').forEach(e => { e.hidden = false; });
+}
+
+// TOP-UP SWITCH. While this is empty, the Top up buttons open the account page and show a small "Soon" tag.
+// When top-ups are open, paste the top-up page address here and publish: the tag goes away and the buttons open it.
+const TOPUP = '';
+if (TOPUP) document.querySelectorAll('[data-topup]').forEach(a => {
+  a.href = TOPUP;
+  const soon = a.querySelector('.soon'); if (soon) soon.hidden = true;
+});
+
+// The Download button in the top bar goes straight to the right place for the visitor's phone.
+{
+  const dl = document.getElementById('hdr-download');
+  const device = document.documentElement.dataset.device;
+  const out = url => { dl.href = url; dl.target = '_blank'; dl.rel = 'noopener'; };
+  if (device === 'ios') out(STORE.ios || 'https://testflight.apple.com/join/b6cz2WRG');
+  else if (device === 'android') { if (STORE.android) out(STORE.android); else dl.href = '#play-store'; }
 }
 
 // Old links (app, Discord guide, earlier posts) keep working under their new names.
