@@ -107,6 +107,15 @@ h2 span { color: var(--gold); }
 .wait-note b { display: block; margin-bottom: 4px; color: var(--gold-soft); font: 700 clamp(22px, 5.5vw, 32px)/1.1 var(--display); text-transform: uppercase; }
 .wait-note b::after { content: ''; display: inline-block; width: .32em; height: .32em; margin-left: .35em; border-radius: 50%; background: currentColor; vertical-align: middle; animation: waitpulse 1.2s ease-in-out infinite; }
 @keyframes waitpulse { 50% { opacity: .2; } }
+.wait-note p { margin: 0; }
+.wait-note .wait-tl { margin-top: 6px; color: var(--gold-soft); font-size: .92em; font-style: italic; }
+.wait-note .wait-clock { margin-top: 8px; color: var(--gold); font: 600 15px/1.2 var(--label); letter-spacing: .06em; font-variant-numeric: tabular-nums; }
+.wait-note .wait-more { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text-2); font-size: .92em; }
+.wait-note .wait-more p + p { margin-top: 6px; }
+.wait-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.wait-links .btn { min-height: 42px; padding: 0 14px; font-size: 15px; box-shadow: none; }
+.wait-links .btn svg { width: 18px; height: 18px; }
+.wait-note .wait-thanks { margin-top: 12px; color: var(--gold-soft); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .wait-note b::after { animation: none; } }
 .open-now { margin: 22px 0 0; color: var(--gold-soft); font: 700 clamp(26px, 6vw, 38px)/1.1 var(--display); text-transform: uppercase; }
 
@@ -460,7 +469,23 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
           <p class="count-when"><span data-open="when">Doors open Friday, December 4, 2026</span><small id="count-local" hidden></small></p>
         </div>
         <p class="open-now" id="open-now" hidden>Now open. See you in game.</p>
-        <p class="wait-note" id="wait-note" role="status" hidden><b>Almost there</b><span id="wait-text"></span></p>
+        <div class="wait-note" id="wait-note" hidden>
+          <b>Almost there</b>
+          <p id="wait-text" role="status"></p>
+          <p class="wait-tl" lang="tl">Hinihintay pa namin ang review ng Google bago buksan ang server. Ilang sandali na lang, salamat sa paghihintay!</p>
+          <p class="wait-clock" id="wait-clock" aria-hidden="true"></p>
+          <div class="wait-more">
+            <p>Download or update the app now, so you can jump in the moment we open.</p>
+            <p>Everyone starts fresh: new characters, same account.</p>
+            <p>We will post on Discord and Facebook the minute the server is up.</p>
+            <div class="wait-links">
+              <a class="btn btn-ghost" href="https://discord.gg/xVfgwdGqQV" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a>
+              <a class="btn btn-ghost" href="https://www.facebook.com/bossran.mobile" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-fb"/></svg>Facebook</a>
+              <a class="btn btn-ghost" href="#gameplay"><svg aria-hidden="true"><use href="#i-play"/></svg>Watch the trailer</a>
+            </div>
+            <p class="wait-thanks">Thank you for waiting with us. See you in game!</p>
+          </div>
+        </div>
 
         <div class="play" id="play">
           <div class="get">
@@ -631,7 +656,7 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
   <section id="community" class="band raised" aria-labelledby="community-title">
     <div class="wrap">
       <p class="kicker">Community</p>
-      <h2 id="community-title">Find your squad <span>before opening day.</span></h2>
+      <h2 id="community-title">Find your squad <span>before the doors open.</span></h2>
       <p class="lead">News and events are posted on Discord and Facebook.</p>
       <div class="social">
         <a class="btn btn-ghost" href="https://discord.gg/xVfgwdGqQV" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-discord"/></svg>Discord</a>
@@ -853,6 +878,16 @@ openLinkedDetails(location.hash);
         document.getElementById('wait-text').textContent = WAITING;
         document.getElementById('wait-note').hidden = false;
         document.getElementById('hero-kicker').textContent = 'Grand Opening · In a few moments';
+        // Count up from the opening time so people can see the page is live, not stuck.
+        const clock = document.getElementById('wait-clock');
+        const since = 'Waiting since ' + time + ' · ';
+        const up = () => {
+          const w = Math.floor((Date.now() - OPENING) / 1000);
+          const hh = Math.floor(w / 3600);
+          clock.textContent = since + (hh ? hh + ':' + pad(Math.floor(w % 3600 / 60)) : Math.floor(w / 60)) + ':' + pad(w % 60);
+        };
+        up();
+        setInterval(up, 1000);
         return;
       }
       document.getElementById('open-now').hidden = false;
