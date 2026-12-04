@@ -472,7 +472,7 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
         <div class="wait-note" id="wait-note" hidden>
           <b>Almost there</b>
           <p id="wait-text" role="status"></p>
-          <p class="wait-tl" lang="tl">Hinihintay pa namin ang review ng Google bago buksan ang server. Ilang sandali na lang, salamat sa paghihintay!</p>
+          <p class="wait-tl" lang="tl">Aprubado na sa Google Play! Ilang minuto na lang, bubuksan na ang server. Maghanda na!</p>
           <p class="wait-clock" id="wait-clock" aria-hidden="true"></p>
           <div class="wait-more">
             <p>Download or update the app now, so you can jump in the moment we open.</p>
@@ -791,7 +791,7 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
 /* ---- Grand Opening: change the date and time on this one line. ---- */
 const OPENING = new Date('2026-12-04T18:00:00+08:00');   // Friday 4 December 2026, 6:00 PM Philippine time
 // Shown in place of "Now open" after the countdown ends. Empty it ('') once the server is really up.
-const WAITING = 'Waiting for Google review before the server is up. It will be in a few moments, please be patient.';
+const WAITING = 'Approved on Google Play! The server will be up in a few minutes. Get ready!';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -877,7 +877,7 @@ openLinkedDetails(location.hash);
       if (WAITING) {
         document.getElementById('wait-text').textContent = WAITING;
         document.getElementById('wait-note').hidden = false;
-        document.getElementById('hero-kicker').textContent = 'Grand Opening · In a few moments';
+        document.getElementById('hero-kicker').textContent = 'Grand Opening · In a few minutes';
         // Count up from the opening time so people can see the page is live, not stuck.
         const clock = document.getElementById('wait-clock');
         const since = 'Waiting since ' + time + ' · ';
