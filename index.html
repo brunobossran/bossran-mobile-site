@@ -228,6 +228,9 @@ section.raised { background: var(--ground-2); }
 .guides ol, .faq ol { margin: 0 0 14px; padding-left: 24px; color: var(--muted); }
 .guides li, .faq li { margin: 8px 0; padding-left: 4px; }
 .faq { margin-top: 24px; }
+.howto-video { margin: 4px 0 16px; max-width: 640px; }
+.howto-video video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 6px; background: #000; }
+.howto-video figcaption { margin-top: 6px; color: var(--muted); font-size: 14px; }
 
 /* Community */
 .social { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -663,6 +666,10 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
             <li>Pick an amount and pay with QR Ph (GCash, Maya or any bank app) or InstaPay. &#8369;1 = 1 EP, from &#8369;20.</li>
             <li>Open <b>My Topup Codes</b>, tap <b>Redeem</b>, then <b>Redeem code</b>. The EP is added to your account right away.</li>
           </ol>
+          <figure class="howto-video">
+            <video controls playsinline preload="none" poster="assets/topup-ph.jpg" src="assets/topup-ph.mp4" aria-label="How to top up in the Philippines"></video>
+            <figcaption>Watch it: top up in the Philippines with QR Ph or InstaPay (1:28)</figcaption>
+          </figure>
           <p>Top-ups pause while the game is closed for maintenance. Outside the Philippines? See the next answer.</p>
         </details>
         <details id="topup-abroad"><summary>I live outside the Philippines. How do I top up?</summary>
@@ -671,6 +678,10 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
             <li>Pay that QR code with one of the two apps below.</li>
             <li>Back on the top-up page, open <b>My Topup Codes</b>, tap <b>Redeem</b>, then <b>Redeem code</b>.</li>
           </ol>
+          <figure class="howto-video">
+            <video controls playsinline preload="none" poster="assets/topup-abroad.jpg" src="assets/topup-abroad.mp4" aria-label="How to top up from outside the Philippines"></video>
+            <figcaption>Watch it: top up from outside the Philippines with Bitget Wallet (2:26)</figcaption>
+          </figure>
           <p><b>Moreta Pay: your bank, card, Apple Pay or Google Pay.</b> Install <a href="https://moretapay.com/networks/qr-ph" target="_blank" rel="noopener">Moreta Pay</a> and verify with your passport and a selfie. Add money from your bank, card, Apple Pay, Google Pay or USDC. Tap <b>Scan</b>, scan the QR code, check the peso amount and what it costs you, then slide to pay. Moreta charges 1.5% per payment, and adding money can have its own fee.</p>
           <p><b>Bitget Wallet: USDT or USDC.</b> Install <a href="https://web3.bitget.com/" target="_blank" rel="noopener">Bitget Wallet</a> and create a wallet. Put USDT or USDC in it on Base, BNB Chain, Ethereum, Solana or Tron, plus a little of that network's own coin for the network fee (for example BNB if your USDT is on BNB Chain). Go to <b>Home</b>, tap your profile picture, then <b>Scan</b>. Scan the QR code, check the peso amount and confirm. <a href="https://web3.bitget.com/helpCenter/193" target="_blank" rel="noopener">Bitget's QR Pay guide</a></p>
           <p>Try &#8369;20 first, and pay before the QR code runs out. Both apps are separate services with their own exchange rates and fees: ask them if a payment goes wrong on their side.</p>
@@ -958,6 +969,13 @@ document.querySelectorAll('[data-show]').forEach(show => {
 
 // One video player: the cover shows a play button; the chips under it switch between videos.
 const mainVideo = document.getElementById('main-video');
+// 4 Dec 2026: top-up how-to videos in the FAQ. One video plays at a time; closing an answer stops its video.
+{
+  const allVideos = () => document.querySelectorAll('video');
+  document.querySelectorAll('.howto-video video').forEach(v => v.addEventListener('play', () => allVideos().forEach(o => { if (o !== v) o.pause(); })));
+  if (mainVideo) mainVideo.addEventListener('play', () => document.querySelectorAll('.howto-video video').forEach(o => o.pause()));
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { if (!d.open) d.querySelectorAll('video').forEach(o => o.pause()); }));
+}
 const bigPlay = document.querySelector('.theater .big-play');
 const reel = [...document.querySelectorAll('.reel button')];
 function startVideo(chip) {
