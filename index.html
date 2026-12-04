@@ -423,7 +423,7 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
     </nav>
     <div class="hdr-acts">
       <a class="hdr-link" href="https://accounts-mobile.bossran.net/login"><svg aria-hidden="true"><use href="#i-user"/></svg>Login</a>
-      <a class="hdr-link" data-topup href="https://accounts-mobile.bossran.net/login"><svg aria-hidden="true"><use href="#i-coin"/></svg>Top up</a>
+      <a class="hdr-link" data-topup href="https://accounts-mobile.bossran.net/login#topup"><svg aria-hidden="true"><use href="#i-coin"/></svg>Top up</a>
       <a class="btn" id="hdr-download" href="#start"><svg aria-hidden="true"><use href="#i-down"/></svg>Download</a>
     </div>
   </div>
@@ -464,7 +464,7 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
           </div>
           <div class="acct">
             <a class="tile" href="https://accounts-mobile.bossran.net/login"><svg aria-hidden="true"><use href="#i-user"/></svg>Login</a>
-            <a class="tile" data-topup href="https://accounts-mobile.bossran.net/login"><svg aria-hidden="true"><use href="#i-coin"/></svg>Top up<small class="soon">Soon</small></a>
+            <a class="tile" data-topup href="https://accounts-mobile.bossran.net/login#topup"><svg aria-hidden="true"><use href="#i-coin"/></svg>Top up<small class="soon">Soon</small></a>
           </div>
           <p class="play-more"><a href="#install">How to install</a><a href="#topup">How to top up</a></p>
         </div>
@@ -782,9 +782,11 @@ for (const os of ['android', 'ios']) {
 // TOP-UP SWITCH. While this is empty, the Top up buttons open the account page and show a small "Soon" tag.
 // When top-ups are open, paste the top-up page address here and publish: the tag goes away and the buttons open it.
 // 3 Dec 2026, Joshua: "link it now" -> RAN Pay portal (game username + password, QR Ph / InstaPay).
-const TOPUP = 'https://bossran.ran-pay.com';
+// 4 Dec 2026, Joshua: Top up signs players in on our account page first and opens its Top Up section
+// (how-to steps + videos, then the RAN Pay button). Same tab, like Login.
+const TOPUP = 'https://accounts-mobile.bossran.net/login#topup';
 if (TOPUP) document.querySelectorAll('[data-topup]').forEach(a => {
-  a.href = TOPUP; a.target = '_blank'; a.rel = 'noopener';
+  a.href = TOPUP; a.removeAttribute('target'); a.removeAttribute('rel');
   const soon = a.querySelector('.soon'); if (soon) soon.hidden = true;
 });
 
