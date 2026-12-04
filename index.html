@@ -103,6 +103,11 @@ h2 span { color: var(--gold); }
 .count span { display: block; margin-top: 4px; color: var(--gold); font: 600 12px/1.2 var(--label); letter-spacing: .18em; text-transform: uppercase; }
 .count-when { margin: 10px 0 0; color: var(--text-2); font-size: 15px; }
 .count-when small { display: block; color: var(--faint); font-size: 13px; }
+.wait-note { margin: 22px 0 0; padding: 14px 16px; max-width: 34em; border: 1px solid var(--gold-soft); border-radius: 12px; background: rgba(0,0,0,.45); color: #fff; font-size: clamp(15px, 3.8vw, 18px); line-height: 1.45; }
+.wait-note b { display: block; margin-bottom: 4px; color: var(--gold-soft); font: 700 clamp(22px, 5.5vw, 32px)/1.1 var(--display); text-transform: uppercase; }
+.wait-note b::after { content: ''; display: inline-block; width: .32em; height: .32em; margin-left: .35em; border-radius: 50%; background: currentColor; vertical-align: middle; animation: waitpulse 1.2s ease-in-out infinite; }
+@keyframes waitpulse { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .wait-note b::after { animation: none; } }
 .open-now { margin: 22px 0 0; color: var(--gold-soft); font: 700 clamp(26px, 6vw, 38px)/1.1 var(--display); text-transform: uppercase; }
 
 /* Sign-in and downloads */
@@ -455,6 +460,7 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
           <p class="count-when"><span data-open="when">Doors open Friday, December 4, 2026</span><small id="count-local" hidden></small></p>
         </div>
         <p class="open-now" id="open-now" hidden>Now open. See you in game.</p>
+        <p class="wait-note" id="wait-note" role="status" hidden><b>Almost there</b><span id="wait-text"></span></p>
 
         <div class="play" id="play">
           <div class="get">
@@ -759,6 +765,8 @@ footer .legal { color: var(--faint); font-size: 12px; line-height: 1.55; }
 <script>
 /* ---- Grand Opening: change the date and time on this one line. ---- */
 const OPENING = new Date('2026-12-04T18:00:00+08:00');   // Friday 4 December 2026, 6:00 PM Philippine time
+// Shown in place of "Now open" after the countdown ends. Empty it ('') once the server is really up.
+const WAITING = 'Waiting for Google review before the server is up. It will be in a few moments, please be patient.';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -841,6 +849,12 @@ openLinkedDetails(location.hash);
     if (left <= 0) {
       clearInterval(timer);
       document.getElementById('opening').hidden = true;
+      if (WAITING) {
+        document.getElementById('wait-text').textContent = WAITING;
+        document.getElementById('wait-note').hidden = false;
+        document.getElementById('hero-kicker').textContent = 'Grand Opening · In a few moments';
+        return;
+      }
       document.getElementById('open-now').hidden = false;
       document.getElementById('hero-kicker').textContent = 'Grand Opening · Now open';
       document.getElementById('community-title').innerHTML = 'Find your squad <span>in game.</span>';
