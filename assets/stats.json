@@ -160,97 +160,97 @@
    "date": "2026-12-04",
    "new_players": 1043,
    "players": 5493,
-   "new_characters": 5297
+   "new_characters": 5295
   },
   {
    "date": "2026-12-05",
    "new_players": 814,
    "players": 6753,
-   "new_characters": 2895
+   "new_characters": 2894
   },
   {
    "date": "2026-12-06",
    "new_players": 678,
    "players": 6454,
-   "new_characters": 1742
+   "new_characters": 1741
   },
   {
    "date": "2026-12-07",
    "new_players": 668,
    "players": 6562,
-   "new_characters": 1453
+   "new_characters": 1451
   },
   {
    "date": "2026-12-08",
    "new_players": 638,
    "players": 6890,
-   "new_characters": 1441
+   "new_characters": 1440
   },
   {
    "date": "2026-12-09",
    "new_players": 619,
    "players": 6827,
-   "new_characters": 1312
+   "new_characters": 1310
   },
   {
    "date": "2026-12-10",
    "new_players": 484,
    "players": 6827,
-   "new_characters": 1035
+   "new_characters": 1034
   },
   {
    "date": "2026-12-11",
    "new_players": 518,
    "players": 6888,
-   "new_characters": 1172
+   "new_characters": 1167
   }
  ],
  "classes": [
   {
    "name": "Extreme",
-   "count": 6667
+   "count": 6680
   },
   {
    "name": "Archer",
-   "count": 2850
+   "count": 2856
   },
   {
    "name": "Swordsman",
-   "count": 2232
+   "count": 2238
   },
   {
    "name": "Gunner",
-   "count": 2185
+   "count": 2198
   },
   {
    "name": "Brawler",
-   "count": 1666
+   "count": 1669
   },
   {
    "name": "Shaman",
-   "count": 1337
+   "count": 1345
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 6621
+   "count": 6635
   },
   {
    "name": "Mystic Peak",
-   "count": 5370
+   "count": 5386
   },
   {
    "name": "Phoenix",
-   "count": 4946
+   "count": 4965
   }
  ],
- "updated": "2026-12-12T14:20:07+08:00",
- "testers": 23944,
- "characters": 16937,
+ "updated": "2026-12-12T15:20:08+08:00",
+ "testers": 23976,
+ "characters": 16986,
  "today": {
   "date": "2026-12-12",
-  "new_players": 239,
-  "players": 5470
+  "new_players": 271,
+  "players": 5641
  }
 }
