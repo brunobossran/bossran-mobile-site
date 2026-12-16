@@ -166,19 +166,19 @@
    "date": "2026-12-05",
    "new_players": 814,
    "players": 6753,
-   "new_characters": 2799
+   "new_characters": 2796
   },
   {
    "date": "2026-12-06",
    "new_players": 678,
    "players": 6454,
-   "new_characters": 1674
+   "new_characters": 1673
   },
   {
    "date": "2026-12-07",
    "new_players": 668,
    "players": 6562,
-   "new_characters": 1395
+   "new_characters": 1394
   },
   {
    "date": "2026-12-08",
@@ -202,7 +202,7 @@
    "date": "2026-12-11",
    "new_players": 518,
    "players": 6888,
-   "new_characters": 1060
+   "new_characters": 1059
   },
   {
    "date": "2026-12-12",
@@ -214,41 +214,41 @@
    "date": "2026-12-13",
    "new_players": 462,
    "players": 6946,
-   "new_characters": 962
+   "new_characters": 961
   },
   {
    "date": "2026-12-14",
    "new_players": 553,
    "players": 7248,
-   "new_characters": 1085
+   "new_characters": 1084
   },
   {
    "date": "2026-12-15",
    "new_players": 638,
    "players": 7223,
-   "new_characters": 1146
+   "new_characters": 1142
   }
  ],
  "classes": [
   {
    "name": "Extreme",
-   "count": 8053
+   "count": 8075
   },
   {
    "name": "Archer",
-   "count": 3595
-  },
-  {
-   "name": "Swordsman",
-   "count": 2723
+   "count": 3605
   },
   {
    "name": "Gunner",
-   "count": 2718
+   "count": 2727
+  },
+  {
+   "name": "Swordsman",
+   "count": 2725
   },
   {
    "name": "Brawler",
-   "count": 2066
+   "count": 2070
   },
   {
    "name": "Shaman",
@@ -258,23 +258,23 @@
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 7964
+   "count": 7982
   },
   {
    "name": "Mystic Peak",
-   "count": 6605
+   "count": 6619
   },
   {
    "name": "Phoenix",
-   "count": 6187
+   "count": 6202
   }
  ],
- "updated": "2026-12-16T18:20:09+08:00",
- "testers": 26302,
- "characters": 20756,
+ "updated": "2026-12-16T19:20:10+08:00",
+ "testers": 26341,
+ "characters": 20803,
  "today": {
   "date": "2026-12-16",
-  "new_players": 448,
-  "players": 6506
+  "new_players": 487,
+  "players": 6713
  }
 }
