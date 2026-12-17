@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BossRan Mobile</title>
-<meta name="description" content="BossRan Mobile Grand Opening: December 4, 2026. BossRan / BabyRan gameplay on Android, iPhone and iPad. Call your squad and be the boss.">
+<meta name="description" content="BossRan Mobile is now on Google Play. BossRan / BabyRan gameplay on Android, iPhone and iPad. Call your squad and be the boss.">
 <meta name="theme-color" content="#0d0a07">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mobile.bossran.net/">
-<meta property="og:title" content="BossRan Mobile · Grand Opening December 4">
+<meta property="og:title" content="BossRan Mobile · Now on Google Play">
 <meta property="og:description" content="BossRan / BabyRan gameplay on Android, iPhone and iPad. Call your squad and be the boss.">
 <meta property="og:image" content="https://mobile.bossran.net/assets/share-grand-opening.jpg">
 <meta property="og:image:width" content="1200">
@@ -803,7 +803,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // When Google or Apple approves the app, paste its store page address here and publish: the buttons open the store,
 // "How to install" becomes one step, and the group / TestFlight instructions for that phone disappear.
 const STORE = {
-  android: '',   // e.g. 'https://play.google.com/store/apps/details?id=net.bossran.mobile'
+  android: 'https://play.google.com/store/apps/details?id=net.bossran.mobile&referrer=utm_source%3Dwebsite%26utm_medium%3Dmobile_site%26utm_campaign%3Dplay_launch',   // 17 Dec 2026: live on Google Play. e.g. 'https://play.google.com/store/apps/details?id=net.bossran.mobile'
   ios: '',       // e.g. 'https://apps.apple.com/app/id6825182910'
 };
 for (const os of ['android', 'ios']) {
@@ -895,7 +895,7 @@ openLinkedDetails(location.hash);
         return;
       }
       document.getElementById('open-now').hidden = false;
-      document.getElementById('hero-kicker').textContent = 'Grand Opening · Now open';
+      document.getElementById('hero-kicker').textContent = 'Now open · On Google Play';
       document.getElementById('community-title').innerHTML = 'Find your squad <span>in game.</span>';
       return;
     }
