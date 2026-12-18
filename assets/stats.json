@@ -160,7 +160,7 @@
    "date": "2026-12-04",
    "new_players": 1043,
    "players": 5493,
-   "new_characters": 5142
+   "new_characters": 5141
   },
   {
    "date": "2026-12-05",
@@ -178,7 +178,7 @@
    "date": "2026-12-07",
    "new_players": 668,
    "players": 6562,
-   "new_characters": 1369
+   "new_characters": 1368
   },
   {
    "date": "2026-12-08",
@@ -208,19 +208,19 @@
    "date": "2026-12-12",
    "new_players": 496,
    "players": 6892,
-   "new_characters": 996
+   "new_characters": 995
   },
   {
    "date": "2026-12-13",
    "new_players": 462,
    "players": 6946,
-   "new_characters": 928
+   "new_characters": 927
   },
   {
    "date": "2026-12-14",
    "new_players": 553,
    "players": 7248,
-   "new_characters": 1041
+   "new_characters": 1040
   },
   {
    "date": "2026-12-15",
@@ -238,35 +238,35 @@
    "date": "2026-12-17",
    "new_players": 643,
    "players": 7606,
-   "new_characters": 1137
+   "new_characters": 1136
   },
   {
    "date": "2026-12-18",
    "new_players": 659,
    "players": 7620,
-   "new_characters": 1226
+   "new_characters": 1222
   }
  ],
  "classes": [
   {
    "name": "Extreme",
-   "count": 8905
+   "count": 8916
   },
   {
    "name": "Archer",
-   "count": 4029
+   "count": 4030
   },
   {
    "name": "Gunner",
-   "count": 3039
+   "count": 3045
   },
   {
    "name": "Swordsman",
-   "count": 3005
+   "count": 3004
   },
   {
    "name": "Brawler",
-   "count": 2327
+   "count": 2331
   },
   {
    "name": "Shaman",
@@ -276,23 +276,23 @@
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 8769
+   "count": 8778
   },
   {
    "name": "Mystic Peak",
-   "count": 7376
+   "count": 7383
   },
   {
    "name": "Phoenix",
-   "count": 6961
+   "count": 6966
   }
  ],
- "updated": "2026-12-19T02:20:08+08:00",
- "testers": 27860,
- "characters": 23106,
+ "updated": "2026-12-19T03:20:09+08:00",
+ "testers": 27874,
+ "characters": 23127,
  "today": {
   "date": "2026-12-19",
-  "new_players": 59,
-  "players": 1833
+  "new_players": 73,
+  "players": 2190
  }
 }
