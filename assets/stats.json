@@ -196,7 +196,7 @@
    "date": "2026-12-10",
    "new_players": 484,
    "players": 6827,
-   "new_characters": 918
+   "new_characters": 917
   },
   {
    "date": "2026-12-11",
@@ -208,7 +208,7 @@
    "date": "2026-12-12",
    "new_players": 496,
    "players": 6892,
-   "new_characters": 973
+   "new_characters": 972
   },
   {
    "date": "2026-12-13",
@@ -238,49 +238,49 @@
    "date": "2026-12-17",
    "new_players": 643,
    "players": 7606,
-   "new_characters": 1070
+   "new_characters": 1069
   },
   {
    "date": "2026-12-18",
    "new_players": 659,
    "players": 7620,
-   "new_characters": 1117
+   "new_characters": 1116
   },
   {
    "date": "2026-12-19",
    "new_players": 733,
    "players": 7761,
-   "new_characters": 1194
+   "new_characters": 1193
   },
   {
    "date": "2026-12-20",
    "new_players": 762,
    "players": 8006,
-   "new_characters": 1318
+   "new_characters": 1316
   },
   {
    "date": "2026-12-21",
    "new_players": 766,
    "players": 8201,
-   "new_characters": 1389
+   "new_characters": 1388
   }
  ],
  "classes": [
   {
    "name": "Extreme",
-   "count": 10059
+   "count": 10072
   },
   {
    "name": "Archer",
-   "count": 4665
-  },
-  {
-   "name": "Swordsman",
-   "count": 3551
+   "count": 4671
   },
   {
    "name": "Gunner",
-   "count": 3547
+   "count": 3554
+  },
+  {
+   "name": "Swordsman",
+   "count": 3553
   },
   {
    "name": "Brawler",
@@ -288,29 +288,29 @@
   },
   {
    "name": "Shaman",
-   "count": 2082
+   "count": 2088
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 10082
+   "count": 10089
   },
   {
    "name": "Mystic Peak",
-   "count": 8529
+   "count": 8535
   },
   {
    "name": "Phoenix",
-   "count": 8045
+   "count": 8066
   }
  ],
- "updated": "2026-12-22T08:20:09+08:00",
- "testers": 30225,
- "characters": 26656,
+ "updated": "2026-12-22T09:20:10+08:00",
+ "testers": 30249,
+ "characters": 26690,
  "today": {
   "date": "2026-12-22",
-  "new_players": 163,
-  "players": 4569
+  "new_players": 187,
+  "players": 5032
  }
 }
