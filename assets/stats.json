@@ -160,7 +160,7 @@
    "date": "2026-12-04",
    "new_players": 1043,
    "players": 5493,
-   "new_characters": 5089
+   "new_characters": 5088
   },
   {
    "date": "2026-12-05",
@@ -214,7 +214,7 @@
    "date": "2026-12-13",
    "new_players": 462,
    "players": 6946,
-   "new_characters": 896
+   "new_characters": 895
   },
   {
    "date": "2026-12-14",
@@ -238,7 +238,7 @@
    "date": "2026-12-17",
    "new_players": 643,
    "players": 7606,
-   "new_characters": 1041
+   "new_characters": 1039
   },
   {
    "date": "2026-12-18",
@@ -250,73 +250,73 @@
    "date": "2026-12-19",
    "new_players": 733,
    "players": 7761,
-   "new_characters": 1164
+   "new_characters": 1163
   },
   {
    "date": "2026-12-20",
    "new_players": 762,
    "players": 8006,
-   "new_characters": 1260
+   "new_characters": 1259
   },
   {
    "date": "2026-12-21",
    "new_players": 766,
    "players": 8201,
-   "new_characters": 1296
+   "new_characters": 1292
   },
   {
    "date": "2026-12-22",
    "new_players": 812,
    "players": 8405,
-   "new_characters": 1467
+   "new_characters": 1462
   }
  ],
  "classes": [
   {
    "name": "Extreme",
-   "count": 10707
+   "count": 10732
   },
   {
    "name": "Archer",
-   "count": 5033
+   "count": 5045
   },
   {
    "name": "Gunner",
-   "count": 3848
+   "count": 3855
   },
   {
    "name": "Swordsman",
-   "count": 3833
+   "count": 3846
   },
   {
    "name": "Brawler",
-   "count": 3028
+   "count": 3040
   },
   {
    "name": "Shaman",
-   "count": 2250
+   "count": 2252
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 10788
+   "count": 10811
   },
   {
    "name": "Mystic Peak",
-   "count": 9211
+   "count": 9242
   },
   {
    "name": "Phoenix",
-   "count": 8700
+   "count": 8717
   }
  ],
- "updated": "2026-12-23T21:20:09+08:00",
- "testers": 31585,
- "characters": 28699,
+ "updated": "2026-12-23T22:20:08+08:00",
+ "testers": 31625,
+ "characters": 28768,
  "today": {
   "date": "2026-12-23",
-  "new_players": 711,
-  "players": 8124
+  "new_players": 751,
+  "players": 8292
  }
 }
