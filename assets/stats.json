@@ -274,13 +274,13 @@
    "date": "2026-12-23",
    "new_players": 814,
    "players": 8544,
-   "new_characters": 1441
+   "new_characters": 1440
   }
  ],
  "classes": [
   {
    "name": "Extreme",
-   "count": 10802
+   "count": 10803
   },
   {
    "name": "Archer",
@@ -300,7 +300,7 @@
   },
   {
    "name": "Shaman",
-   "count": 2268
+   "count": 2267
   }
  ],
  "schools": [
@@ -310,19 +310,19 @@
   },
   {
    "name": "Mystic Peak",
-   "count": 9304
+   "count": 9303
   },
   {
    "name": "Phoenix",
-   "count": 8787
+   "count": 8788
   }
  ],
- "updated": "2026-12-24T12:20:08+08:00",
- "testers": 31778,
+ "updated": "2026-12-24T13:20:08+08:00",
+ "testers": 31791,
  "characters": 28997,
  "today": {
   "date": "2026-12-24",
-  "new_players": 90,
-  "players": 2624
+  "new_players": 103,
+  "players": 2850
  }
 }
