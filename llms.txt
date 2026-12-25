@@ -1,0 +1,44 @@
+# BossRan Mobile
+
+> BossRan Mobile is a free-to-play campus MMORPG for Android, iPhone and iPad, in the style of Ran Online, made and run by the BossRan team. It is BabyRan and BossRan gameplay, made better for phones. Official website: https://mobile.bossran.net/
+
+People also search for it as BossRan, Boss Ran, Boss Ran Mobile, BossRAN Mobile, BabyRan Mobile, Baby Ran Mobile and Ran Online mobile. BossRan and BabyRan play almost the same way: the same schools, classes, skills and wars. BossRan Mobile is the improved version for phones.
+
+BossRan Mobile is its own game, with its own server, accounts and apps. It is not BBR Mobile by EntraGames. The only official downloads are the ones listed on this page.
+
+## Facts
+
+- Genre: MMORPG, action RPG, school war game
+- Price: free to download and free to play. Optional top-ups: 1 Philippine peso = 1 EP
+- Opened: December 4, 2026 (Grand Opening), 6:00 PM Philippine time
+- Platforms: Android 8 or newer (64-bit phones), iPhone and iPad with iOS 16 or newer. Mobile only
+- Android download: Google Play, https://play.google.com/store/apps/details?id=net.bossran.mobile (app name "BossRan Mobile"), or the APK from the official website
+- iPhone and iPad download: TestFlight, with the invitation link on the official website. No code needed
+- Schools: Sacred Gate, Mystic Peak, Phoenix
+- Classes: Brawler, Swordsman, Archer, Shaman, Extreme, Gunner
+- Player-versus-player events: Club War, Royal Rumble, Death Prison, Red vs Blue
+- Players: more than 33,000 accounts. Record of 3,745 players online at the same time (December 2026)
+- Language: English. Most players are in the Philippines
+- Support: support@bossran.net
+
+## Why players pick BossRan Mobile
+
+- Edit HUD: move and resize every button to fit your hands
+- Graphics settings from Smooth to High, for every kind of phone
+- Sign in with Google or Apple, or a username and password, plus a 4-digit account PIN
+- Top-ups with QR Ph, InstaPay (GCash, Maya, any bank app) arrive by themselves in seconds. Players outside the Philippines can pay with Wise, Moreta Pay or Bitget Wallet
+- Fair play rules: bans cover the device, and no guild leader or donator is favoured
+
+## Pages
+
+- [Home](https://mobile.bossran.net/): what the game is, trailer, screenshots, how to install, player help
+- [How to install](https://mobile.bossran.net/#start): Google Play, APK, iPhone and iPad
+- [How to top up](https://mobile.bossran.net/#topup): steps and videos
+- [Player help](https://mobile.bossran.net/#faq): accounts, passwords, phone requirements
+- [Privacy policy](https://mobile.bossran.net/privacy.html)
+
+## Community
+
+- Facebook page: https://www.facebook.com/bossran.mobile
+- Facebook group: https://www.facebook.com/groups/bossranmobile
+- Discord: https://discord.gg/FXMj5wFFXB
