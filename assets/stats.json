@@ -196,7 +196,7 @@
    "date": "2026-12-10",
    "new_players": 484,
    "players": 6827,
-   "new_characters": 910
+   "new_characters": 909
   },
   {
    "date": "2026-12-11",
@@ -226,7 +226,7 @@
    "date": "2026-12-15",
    "new_players": 638,
    "players": 7223,
-   "new_characters": 1025
+   "new_characters": 1024
   },
   {
    "date": "2026-12-16",
@@ -250,31 +250,31 @@
    "date": "2026-12-19",
    "new_players": 733,
    "players": 7761,
-   "new_characters": 1151
+   "new_characters": 1150
   },
   {
    "date": "2026-12-20",
    "new_players": 762,
    "players": 8006,
-   "new_characters": 1234
+   "new_characters": 1232
   },
   {
    "date": "2026-12-21",
    "new_players": 766,
    "players": 8201,
-   "new_characters": 1254
+   "new_characters": 1253
   },
   {
    "date": "2026-12-22",
    "new_players": 812,
    "players": 8405,
-   "new_characters": 1388
+   "new_characters": 1385
   },
   {
    "date": "2026-12-23",
    "new_players": 814,
    "players": 8544,
-   "new_characters": 1370
+   "new_characters": 1366
   },
   {
    "date": "2026-12-24",
@@ -286,49 +286,49 @@
  "classes": [
   {
    "name": "Extreme",
-   "count": 11193
+   "count": 11213
   },
   {
    "name": "Archer",
-   "count": 5272
+   "count": 5282
   },
   {
    "name": "Swordsman",
-   "count": 4048
+   "count": 4060
   },
   {
    "name": "Gunner",
-   "count": 4033
+   "count": 4045
   },
   {
    "name": "Brawler",
-   "count": 3234
+   "count": 3238
   },
   {
    "name": "Shaman",
-   "count": 2327
+   "count": 2334
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 11270
+   "count": 11299
   },
   {
    "name": "Mystic Peak",
-   "count": 9710
+   "count": 9733
   },
   {
    "name": "Phoenix",
-   "count": 9127
+   "count": 9140
   }
  ],
- "updated": "2026-12-25T12:20:08+08:00",
- "testers": 32567,
- "characters": 30107,
+ "updated": "2026-12-25T13:20:09+08:00",
+ "testers": 32617,
+ "characters": 30171,
  "today": {
   "date": "2026-12-25",
-  "new_players": 246,
-  "players": 6381
+  "new_players": 296,
+  "players": 6692
  }
 }
