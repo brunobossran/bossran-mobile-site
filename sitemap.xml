@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mobile.bossran.net/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mobile.bossran.net/download.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mobile.bossran.net/top-up.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mobile.bossran.net/guide.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mobile.bossran.net/events.html</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://mobile.bossran.net/bossran-babyran.html</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://mobile.bossran.net/privacy.html</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>

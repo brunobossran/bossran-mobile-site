@@ -32,8 +32,11 @@ BossRan Mobile is its own game, with its own server, accounts and apps. It is no
 ## Pages
 
 - [Home](https://mobile.bossran.net/): what the game is, trailer, screenshots, how to install, player help
-- [How to install](https://mobile.bossran.net/#start): Google Play, APK, iPhone and iPad
-- [How to top up](https://mobile.bossran.net/#topup): steps and videos
+- [Download](https://mobile.bossran.net/download.html): how to install on Android (Google Play or APK), iPhone and iPad, phone requirements
+- [How to top up](https://mobile.bossran.net/top-up.html): steps and videos for the Philippines and for players abroad
+- [New player guide](https://mobile.bossran.net/guide.html): schools, classes, screen set-up, pets, trading, daily rewards
+- [PvP events](https://mobile.bossran.net/events.html): Club War, Royal Rumble, Red vs Blue, Death Prison and their prizes
+- [BossRan and BabyRan](https://mobile.bossran.net/bossran-babyran.html): what is the same, what BossRan Mobile does better, how to find the real app
 - [Player help](https://mobile.bossran.net/#faq): accounts, passwords, phone requirements
 - [Privacy policy](https://mobile.bossran.net/privacy.html)
 
