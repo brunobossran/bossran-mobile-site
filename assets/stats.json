@@ -190,7 +190,7 @@
    "date": "2026-12-09",
    "new_players": 619,
    "players": 6827,
-   "new_characters": 1179
+   "new_characters": 1178
   },
   {
    "date": "2026-12-10",
@@ -214,7 +214,7 @@
    "date": "2026-12-13",
    "new_players": 462,
    "players": 6946,
-   "new_characters": 887
+   "new_characters": 886
   },
   {
    "date": "2026-12-14",
@@ -238,19 +238,19 @@
    "date": "2026-12-17",
    "new_players": 643,
    "players": 7606,
-   "new_characters": 1029
+   "new_characters": 1027
   },
   {
    "date": "2026-12-18",
    "new_players": 659,
    "players": 7620,
-   "new_characters": 1073
+   "new_characters": 1072
   },
   {
    "date": "2026-12-19",
    "new_players": 733,
    "players": 7761,
-   "new_characters": 1138
+   "new_characters": 1137
   },
   {
    "date": "2026-12-20",
@@ -268,19 +268,19 @@
    "date": "2026-12-22",
    "new_players": 812,
    "players": 8405,
-   "new_characters": 1356
+   "new_characters": 1354
   },
   {
    "date": "2026-12-23",
    "new_players": 814,
    "players": 8544,
-   "new_characters": 1325
+   "new_characters": 1321
   },
   {
    "date": "2026-12-24",
    "new_players": 633,
    "players": 8205,
-   "new_characters": 980
+   "new_characters": 975
   },
   {
    "date": "2026-12-25",
@@ -292,49 +292,49 @@
  "classes": [
   {
    "name": "Extreme",
-   "count": 11609
+   "count": 11630
   },
   {
    "name": "Archer",
-   "count": 5503
+   "count": 5527
   },
   {
    "name": "Swordsman",
-   "count": 4239
+   "count": 4249
   },
   {
    "name": "Gunner",
-   "count": 4197
+   "count": 4204
   },
   {
    "name": "Brawler",
-   "count": 3366
+   "count": 3376
   },
   {
    "name": "Shaman",
-   "count": 2412
+   "count": 2419
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 11672
+   "count": 11704
   },
   {
    "name": "Mystic Peak",
-   "count": 10180
+   "count": 10215
   },
   {
    "name": "Phoenix",
-   "count": 9474
+   "count": 9486
   }
  ],
- "updated": "2026-12-26T13:20:09+08:00",
- "testers": 33363,
- "characters": 31326,
+ "updated": "2026-12-26T14:20:09+08:00",
+ "testers": 33414,
+ "characters": 31404,
  "today": {
   "date": "2026-12-26",
-  "new_players": 335,
-  "players": 6872
+  "new_players": 386,
+  "players": 7151
  }
 }
