@@ -18,10 +18,9 @@ header nav a,header nav button,.account a,.more a,.row a,.warlinks a,#share{min-
 header nav a,.account a{color:var(--paper)}
 .account .credit,#share{padding:0 19px;border:1px solid #a78046;border-radius:5px;color:var(--gold)}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#110e0c}
-.hero{background:linear-gradient(108deg,#110e0c 5%,#17141c 61%,#101117)}
-.banner{position:absolute;left:76%;top:0;transform:translateX(-50%);width:min(70vw,1120px);aspect-ratio:2/1;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 83%,transparent)}
-.banner picture,.banner img{position:absolute;inset:0;width:100%;height:100%;margin:0;max-height:none;aspect-ratio:2/1;display:block}
-.banner:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#110e0c,transparent 19%)}
+.banner{position:absolute;top:0;bottom:0;left:41.5%;width:min(56vw,920px);display:flex;align-items:center;pointer-events:none}
+.banner:before{content:"";position:absolute;inset:0 -28% 0 -36%;background:linear-gradient(90deg,#110e0c,transparent 45%,transparent 75%,#110e0c),linear-gradient(0deg,#110e0c,transparent 64%),url(../campus.jpg) center/cover;opacity:.74}
+.banner img{position:relative;display:block;width:100%;height:auto;max-height:98%;object-fit:contain;mask-image:linear-gradient(#000 85%,transparent)}
 .scene{min-height:clamp(450px,35vw,555px);position:relative;display:flex;align-items:center;padding-block:36px}
 .copy{position:relative;width:fit-content}
 .activity{width:fit-content;gap:9px;font-size:15px;color:var(--gold)}
@@ -80,11 +79,11 @@ dialog h2{font-size:32px}
  .top{padding-top:6px}.brand img{width:111px}nav{margin-top:5px;border-top:1px solid #ffffff18}
  .account{gap:20px}header nav button,header nav a{font-size:14px}
  .scene{min-height:0;padding:0 0 10px;display:block}
- .hero{--art:min(106vw,650px,max(200px,200vh - 560px));background:#110e0c}
- @supports(height:1svh){.hero{--art:min(106vw,650px,max(200px,200svh - 560px))}}
- .banner{width:var(--art);top:0;left:50%;mask-image:none}
- .banner:after{background:linear-gradient(0deg,#110e0c,transparent 17%),linear-gradient(90deg,#110e0c88,transparent 13%,transparent 85%,#110e0c99)}
- .copy{display:flex;flex-direction:column;padding-top:calc(var(--art)/2 + 6px);text-align:center;width:100%}
+ .banner{position:relative;left:50%;transform:translateX(-50%);width:100vw;height:min(56vw,350px,max(100px,100vh - 280px))}
+ @supports(height:1svh){.banner{height:min(56vw,350px,max(100px,100svh - 280px))}}
+ .banner:before{inset:0;background:linear-gradient(0deg,#110e0c,transparent 74%),url(../campus.jpg) center/cover}
+ .banner img{height:94%;margin-top:2%}
+ .copy{display:flex;flex-direction:column;padding-top:6px;text-align:center;width:100%}
  .install-options{order:-1;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line)}
  .activity{margin:auto;font-size:14px}
  h1{font-size:clamp(42px,13.6vw,70px);margin:6px 0 9px}
@@ -121,27 +120,13 @@ dialog h2{font-size:32px}
 #answers details p a{text-decoration:underline}
 input::placeholder{color:#bdb0a2}
 .copy p{font-weight:450;text-wrap:balance}
-@media(min-width:741px){
- .hero{background:linear-gradient(98deg,#110e0c 6%,#161519 45%,#141517)}
- .banner{left:71%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 87%,transparent)}
-}
-@media(min-width:741px) and (max-width:1240px){
- .banner{left:71%;width:66vw;top:50%;transform:translate(-50%,-50%);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 87%,transparent),linear-gradient(0deg,transparent,#000 10%,#000 91%,transparent);mask-composite:intersect}
-}
 @media(min-width:741px) and (max-width:850px){
- .banner{left:74%;width:60vw;top:50%}.store img{height:45px}
-}
-@media(min-width:600px) and (max-width:740px){.banner{mask-image:linear-gradient(90deg,transparent,#000 12%,#000 86%,transparent)}}
-@media(min-width:741px){
- .banner{left:73%;width:min(67vw,1020px)}
- .banner:after{background:linear-gradient(0deg,#141416,transparent 16%)}
+ .store img{height:45px}
 }
 @media(min-width:741px) and (max-width:900px){
- .banner{left:76.5%;width:56vw}
+ .banner{left:48%;width:52vw}
  .copy p{max-width:41vw}
 }
-@media(min-width:901px) and (max-width:1240px){.banner{left:73%;width:62vw}}
-@media(min-width:1530px){.banner{left:77%;top:4%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 89%,transparent),linear-gradient(0deg,transparent,#000 11%,#000 97%,transparent);mask-composite:intersect}}
 /* Short landscape windows need the same direct access to both stores. */
 @media(max-height:460px) and (min-width:500px), (max-height:580px) and (min-width:741px){
  .scene{width:94%;min-height:0;padding:12px 0 18px}
@@ -154,7 +139,9 @@ input::placeholder{color:#bdb0a2}
  .activity{margin:auto}
  h1{font-size:clamp(34px,6vw,56px)}
  .copy p{margin:auto;font-size:15px}
- .banner{left:76%;top:50%;transform:translate(-50%,-50%);width:min(55vw,700px);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+ .banner{position:absolute;left:49%;width:min(50vw,700px);height:auto;transform:none}
+ .banner:before{inset:0 -20% 0 -20%;background:linear-gradient(90deg,#110e0c 2%,transparent 48%,#110e0c00 80%,#110e0c),linear-gradient(0deg,#110e0c,transparent 75%),url(../campus.jpg) center/cover}
+ .banner img{height:auto;margin:0}
 }
 html{scroll-padding-top:12px} .activity[hidden]{display:flex!important;visibility:hidden;min-height:23px}
 .help-links{display:flex;gap:0 18px;flex-wrap:wrap;margin-top:10px}
