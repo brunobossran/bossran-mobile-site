@@ -19,28 +19,6 @@
    document.head.append(loader);
   });
  }
- {
- const duo=document.querySelector('#duo'),button=document.querySelector('#playduo');
- const label=button.querySelector('.label');
- function sceneState(on){
-   label.textContent=on?'Pause scene':'Play scene';
-   button.setAttribute('aria-pressed',String(on));
- }
- duo.addEventListener('playing',()=>{duo.parentNode.classList.add('live');sceneState(true)});
- duo.addEventListener('pause',()=>sceneState(false));
- duo.addEventListener('ended',()=>duo.parentNode.classList.remove('live'));
- function stop(){duo.pause()}
- document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
- new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stop()}).observe(duo);
- document.addEventListener('click',e=>{if(e.target.closest('[data-open]'))stop()});
- button.onclick=async()=>{
-   if(!duo.paused){stop();return}
-   if(!duo.src)duo.src='assets/client/'+(matchMedia('(max-width:740px)').matches?'phone':'banner')+'.mp4';
-   try{await duo.play()}catch(e){
-    if(e.name!=='AbortError'){duo.parentNode.classList.remove('live');label.textContent='Retry scene'}
-   }
- };
- }
  function pick(group,node){for(const el of buttons(group+' button'))el.setAttribute('aria-pressed',String(el===node))}
  function option(group,label,cb){
    const el=document.createElement('button');el.type='button';el.textContent=label;el.onclick=()=>{pick(group,el);cb(el)};$(group).append(el);return el;

@@ -9,7 +9,7 @@ a:hover,button:hover{color:white;text-decoration:underline;text-underline-offset
 [hidden],[data-device=android] .ios,[data-device=ios] .android{display:none!important}
 .wrap{width:min(1160px,90%);margin:auto}
 header{background:#100d0b;border-bottom:1px solid var(--line)}
-.top,header nav,.account,.row,form,.warlinks,.choices,.activity,.watch,#share,.downloads,.more,.game{display:flex;align-items:center}
+.top,header nav,.account,.row,form,.warlinks,.choices,.activity,#share,.downloads,.more,.game{display:flex;align-items:center}
 .top,.row,form{justify-content:space-between}
 .top{min-height:76px}
 .brand img{display:block;width:142px;height:auto}
@@ -20,11 +20,9 @@ header nav a,.account a{color:var(--paper)}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#110e0c}
 .hero{background:linear-gradient(108deg,#110e0c 5%,#17141c 61%,#101117)}
 .banner{position:absolute;left:76%;top:0;transform:translateX(-50%);width:min(70vw,1120px);aspect-ratio:2/1;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 83%,transparent)}
-.banner picture,.banner img,#duo{position:absolute;inset:0;width:100%;height:100%;margin:0;max-height:none;aspect-ratio:2/1;display:block}
+.banner picture,.banner img{position:absolute;inset:0;width:100%;height:100%;margin:0;max-height:none;aspect-ratio:2/1;display:block}
 .banner:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#110e0c,transparent 19%)}
-#duo{opacity:0}.banner.live #duo{opacity:1}
-#playduo[aria-pressed=true] .play{width:11px;height:14px;border:0;border-inline:4px solid var(--gold)}
-.scene{min-height:clamp(480px,40vw,640px);position:relative;display:flex;align-items:center;padding-block:48px}
+.scene{min-height:clamp(450px,35vw,555px);position:relative;display:flex;align-items:center;padding-block:36px}
 .copy{position:relative;width:fit-content}
 .activity{width:fit-content;gap:9px;font-size:15px;color:var(--gold)}
 h1,h2,.roster strong,.clock output{font:700 clamp(36px,3.4vw,52px)/1.02 Display,sans-serif;letter-spacing:-.025em;margin:0}
@@ -36,12 +34,6 @@ h1{text-transform:uppercase;font-size:clamp(58px,6.85vw,106px);margin:12px 0 14p
 .store:hover img{outline:2px solid var(--gold);outline-offset:2px}
 .requirements{font-size:14px;margin-top:10px;color:var(--muted)}
 .more{gap:22px;font-size:15px}
-.banner-actions{display:flex;gap:12px;position:absolute;right:0;bottom:30px;align-items:center}
-.banner-actions button{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#120d09e8;border:1px solid #ffdfa078;border-radius:5px;color:white;padding:0 16px;min-height:48px;box-shadow:0 2px 18px #160c0655}
-.banner-actions button:hover{background:#352314;border-color:var(--gold);text-decoration:none}
-#playduo{min-width:130px}
-.play{border:7px solid transparent;border-left:11px solid var(--gold);border-right:0}
-.watch small{color:var(--muted);font-variant-numeric:tabular-nums}
 #war{background:linear-gradient(100deg,#271912,#191310);border-block:1px solid #62462a}
 .game{padding-block:24px;gap:clamp(16px,2vw,32px)}
 .game img{width:17%;aspect-ratio:2/1;object-fit:cover;border-radius:4px}
@@ -73,8 +65,6 @@ dialog{padding:22px 26px 28px;background:#1b1511;color:var(--paper);border:1px s
 dialog::backdrop{background:#080503d9}
 form button{width:44px;height:44px;font-size:30px}
 dialog h2{font-size:32px}
-#clip{width:min(96%,1020px);padding:12px}
-#clip video{margin-top:12px;display:block;width:100%;max-height:70vh;aspect-ratio:960/442}
 @media(max-width:1030px){
  .game img{display:none}.game{gap:12px}.warlinks{gap:16px}
  .roster{grid-template-columns:repeat(3,1fr)}
@@ -83,27 +73,27 @@ dialog h2{font-size:32px}
 @media(max-width:850px){
  .warlinks{flex-direction:column;gap:0}.top{flex-wrap:wrap;padding-top:8px}
  header nav{order:3;width:100%;justify-content:space-between;gap:0}
- .scene{padding-block:30px;min-height:425px}.banner-actions{bottom:20px;gap:8px}.banner-actions button{font-size:14px;gap:7px;padding:0 10px}.copy p{max-width:46vw}
+ .scene{padding-block:30px;min-height:425px}.copy p{max-width:46vw}
 }
 @media(max-width:740px){
  .wrap{width:min(92%,550px)}
  .top{padding-top:6px}.brand img{width:111px}nav{margin-top:5px;border-top:1px solid #ffffff18}
  .account{gap:20px}header nav button,header nav a{font-size:14px}
  .scene{min-height:0;padding:0 0 10px;display:block}
- .hero{--art:min(106vw,650px);--height:calc(var(--art)*.5 + 57px);background:#110e0c}
+ .hero{--art:min(106vw,650px,max(200px,200vh - 560px));background:#110e0c}
+ @supports(height:1svh){.hero{--art:min(106vw,650px,max(200px,200svh - 560px))}}
  .banner{width:var(--art);top:0;left:50%;mask-image:none}
  .banner:after{background:linear-gradient(0deg,#110e0c,transparent 17%),linear-gradient(90deg,#110e0c88,transparent 13%,transparent 85%,#110e0c99)}
- .copy{padding-top:var(--height);text-align:center;width:100%;pointer-events:none}.copy>*{pointer-events:auto}
+ .copy{display:flex;flex-direction:column;padding-top:calc(var(--art)/2 + 6px);text-align:center;width:100%}
+ .install-options{order:-1;margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--line)}
  .activity{margin:auto;font-size:14px}
  h1{font-size:clamp(42px,13.6vw,70px);margin:6px 0 9px}
  .copy p{max-width:390px;margin:0 auto 16px;font-size:16px;line-height:1.43;text-wrap:balance}
- .banner-actions{bottom:auto;top:calc(var(--height) - 61px);right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}
- .banner-actions button{min-height:44px;padding:0 10px}
- #playduo{min-width:111px}
+
  .downloads,.more{justify-content:center}.downloads{gap:12px}
  .store{font-size:clamp(12px,3.6vw,14px)}
  .store img{height:min(13.8vw,54px)}
- .requirements{font-size:14px;margin-top:9px}
+ .requirements{font-size:14px;margin-top:5px}
  .more{font-size:14px}
  .game{display:grid;grid-template-columns:1fr auto;gap:10px 4px;padding-block:18px 13px}
  .time h2,.clock output{font-size:29px}.clock output{min-width:84px}
@@ -131,36 +121,41 @@ dialog h2{font-size:32px}
 #answers details p a{text-decoration:underline}
 input::placeholder{color:#bdb0a2}
 .copy p{font-weight:450;text-wrap:balance}
-
 @media(min-width:741px){
  .hero{background:linear-gradient(98deg,#110e0c 6%,#161519 45%,#141517)}
  .banner{left:71%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 87%,transparent)}
- .banner-actions{bottom:16px}
 }
 @media(min-width:741px) and (max-width:1240px){
- .banner{left:71%;width:66vw;top:44%;transform:translate(-50%,-50%);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 87%,transparent),linear-gradient(0deg,transparent,#000 10%,#000 91%,transparent);mask-composite:intersect}
- .banner-actions{bottom:24px}
+ .banner{left:71%;width:66vw;top:50%;transform:translate(-50%,-50%);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 87%,transparent),linear-gradient(0deg,transparent,#000 10%,#000 91%,transparent);mask-composite:intersect}
 }
 @media(min-width:741px) and (max-width:850px){
- .banner{left:74%;width:60vw;top:43%}.store img{height:45px}
- .banner-actions{bottom:38px}#playduo{min-width:114px}
+ .banner{left:74%;width:60vw;top:50%}.store img{height:45px}
 }
-@media(max-width:374px){.banner-actions button{font-size:13px;padding:0 7px}#playduo{min-width:100px}}
 @media(min-width:600px) and (max-width:740px){.banner{mask-image:linear-gradient(90deg,transparent,#000 12%,#000 86%,transparent)}}
 @media(min-width:741px){
  .banner{left:73%;width:min(67vw,1020px)}
  .banner:after{background:linear-gradient(0deg,#141416,transparent 16%)}
- .banner-actions{bottom:21px}
 }
 @media(min-width:741px) and (max-width:900px){
  .banner{left:76.5%;width:56vw}
  .copy p{max-width:41vw}
- .banner-actions{bottom:36px}
 }
 @media(min-width:901px) and (max-width:1240px){.banner{left:73%;width:62vw}}
-@media(min-width:1530px){.banner{left:77%;top:4%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 89%,transparent),linear-gradient(0deg,transparent,#000 11%,#000 97%,transparent);mask-composite:intersect}.banner-actions{bottom:30px}}
-
+@media(min-width:1530px){.banner{left:77%;top:4%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 89%,transparent),linear-gradient(0deg,transparent,#000 11%,#000 97%,transparent);mask-composite:intersect}}
+/* Short landscape windows need the same direct access to both stores. */
+@media(max-height:460px) and (min-width:500px), (max-height:580px) and (min-width:741px){
+ .scene{width:94%;min-height:0;padding:12px 0 18px}
+ .copy{display:flex;flex-direction:column;width:48%;padding:0;text-align:center}
+ .install-options{order:-1;margin-bottom:10px;padding:0;border:0}
+ .downloads,.more{justify-content:center;gap:10px}
+ .store img{height:min(6.4vw,46px)}
+ .store,.requirements{font-size:12px}
+ .requirements{margin-top:4px}
+ .activity{margin:auto}
+ h1{font-size:clamp(34px,6vw,56px)}
+ .copy p{margin:auto;font-size:15px}
+ .banner{left:76%;top:50%;transform:translate(-50%,-50%);width:min(55vw,700px);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+}
 html{scroll-padding-top:12px} .activity[hidden]{display:flex!important;visibility:hidden;min-height:23px}
-@media(max-width:374px){.banner-actions button{font-size:13px;padding:0 7px}}
 .help-links{display:flex;gap:0 18px;flex-wrap:wrap;margin-top:10px}
 .help-links a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
