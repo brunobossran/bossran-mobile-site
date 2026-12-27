@@ -1,0 +1,122 @@
+#classes{background:linear-gradient(180deg,#16100d,#100e0d)}
+.picks{padding:44px 0 56px}
+.portraits{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:26px 0 12px}
+.portraits button{position:relative;display:flex;align-items:center;gap:6px;background:linear-gradient(115deg,#3c3026,#1d1814);color:#dfd3c5;border:1px solid #554338;font:700 clamp(19px,1.75vw,26px)/1 Display,sans-serif;border-radius:5px;overflow:hidden}
+.portraits button[aria-pressed=true]{background:linear-gradient(112deg,#846044,#492c17);border-color:var(--gold);color:#ffdb8a;box-shadow:inset 0 -3px var(--gold)}
+.portraits span{position:relative;width:42%;aspect-ratio:1;display:block;overflow:hidden}
+.portraits img{position:absolute;top:-12%;width:250%;left:50%;transform:translateX(-50%)}
+.portraits button:nth-child(3) img{transform:translateX(-58%)}
+.portraits button:nth-child(4) img{transform:translateX(-47%)}
+.portraits button:nth-child(5) img{transform:translateX(-35%)}
+.portraits button:nth-child(6) img{transform:translateX(-63%);top:-25%}
+
+.portraits button:hover,.poses button:hover,.builds button:hover{text-decoration:none;color:white;border-color:#efd8aa}
+.showcase{display:grid;grid-template-columns:56% 44%;align-items:center;background:#1a1411;border-radius:6px;overflow:hidden}
+.left{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:center;isolation:isolate;background:#171411}
+.left:before,.left:after{content:"";position:absolute;inset:0;z-index:-1}
+.left:before{background:url(../campus.jpg) center/cover;opacity:.71;filter:blur(1.3px) saturate(.74)}
+.left:after{background:linear-gradient(0deg,#130f0c 0%,#1f120934 23%,#170d0666 84%,#1a14119e),radial-gradient(ellipse 58% 60% at 48% 49%,#ffcb8d40,transparent 65%,#150e0ab0),linear-gradient(90deg,transparent 87%,#1a1411)}
+.arena{position:relative;height:clamp(440px,39vw,520px)}
+.base{position:absolute;width:62%;height:13%;left:19%;bottom:4.3%;border:1px solid #ffd07eab;border-radius:50%;background:radial-gradient(ellipse,#0c0706d6 12%,#30160986 47%,#ec93392a 62%,#ffa33743 69%,transparent 71%);box-shadow:0 0 30px #ff9b3624,inset 0 0 14px #e689365c}
+.base:after{content:"";position:absolute;inset:7% 3%;border-radius:50%;border:1px solid #ffc15d7d}
+#model,.poster{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+#model{cursor:grab;touch-action:pan-y;opacity:0}
+#model:active{cursor:grabbing}
+.loaded #model{opacity:1}.loaded .poster{display:none}
+.arena>button:not(.start3d){position:absolute;top:46%;height:58px;width:44px;border-radius:5px;color:white;font:400 44px/40px Arial,sans-serif;background:#160e08a8;padding-bottom:5px}
+.back{left:10px}.forward{right:10px}
+.arena .start3d{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);padding:10px 22px;background:#160f0d;border-radius:4px}
+.turnhint{position:absolute;top:14px;left:16px;text-shadow:0 1px 4px black;font-size:14px;pointer-events:none;color:#fff1de}
+.showcase fieldset{padding:0;margin:0;border:0;min-width:0;display:flex}
+.tools{top:8px;right:10px;position:absolute;background:#170e0abd;border-radius:5px}
+.tools button,.moves button,.builds button,.swatches button{min-width:44px;height:44px}
+.tools button{font:22px Arial,sans-serif;color:white}
+.moves{justify-content:center;align-items:center;padding:6px 0 18px!important;gap:12px}
+.poses,.builds,.swatches{display:flex;align-items:center}
+.poses,.builds{gap:6px}
+.poses button,.builds button,#motion{padding:0 18px;color:#f2e2cd;background:#17120edb;border:1px solid #715639;border-radius:4px}
+#motion{padding:0;color:var(--gold)}
+.poses button[aria-pressed=true],.builds button[aria-pressed=true]{color:#25180c;background:var(--gold);border-color:var(--gold)}
+.profile{padding:30px clamp(24px,3vw,44px) 30px clamp(18px,2.2vw,36px)}
+.profile h3{font:700 clamp(50px,5vw,76px)/1 Display,sans-serif;margin:0;letter-spacing:-.02em;text-transform:uppercase}
+.description,.advice{color:#e1d4c4;margin:10px 0 18px;font-weight:450;text-wrap:pretty}
+.description{font-size:18px;min-height:54px}
+.gear{display:flex;gap:10px 20px;flex-wrap:wrap;border-top:1px solid #594432;padding-top:18px}
+.gear div,.ringname{display:flex;gap:8px;align-items:center;font-size:15px}
+.gear img,.ringname img{width:35px;height:35px;object-fit:contain;border-radius:4px;background:#120f0c}
+.palette{padding-top:12px}
+.shade{margin-left:auto;color:var(--muted);font-size:14px}
+.swatches{margin:5px 0 0 36px;gap:5px}
+.swatches button{display:grid;place-items:center}
+.swatches button:before{content:'';width:24px;height:24px;border-radius:50%;background:radial-gradient(ellipse at 32% 25%,#ffffffd6,transparent 43%),var(--hue);box-shadow:0 0 12px color-mix(in srgb,var(--hue) 20%,transparent)}
+.swatches [aria-pressed=true]:before,.swatches button:hover:before{outline:2px solid var(--gold);outline-offset:4px}
+.builds{border-top:1px solid #594432;padding-top:18px;margin-top:16px}
+.builds button{font-size:15px;flex:1;padding:0 6px}
+.advice{min-height:48px;margin-bottom:8px}
+.guide{display:inline-flex;min-height:44px;align-items:center;gap:12px}
+.guide:after{content:"›";font:26px Arial,sans-serif}
+@media(max-width:1080px){
+ .portraits{gap:6px}.portraits button{font-size:18px}.showcase{grid-template-columns:53% 47%}
+ .profile{padding:22px}.description{font-size:16px}.arena{height:43vw}.gear div,.ringname{font-size:14px}
+ .swatches{margin-left:0}.gear{gap:9px 14px}.poses button{padding:0 13px}
+}
+@media(max-width:900px){
+ .picks{padding:30px 0}.showcase{display:block}.left{overflow:hidden}.profile{padding:20px 24px}
+ .portraits{margin:16px 0 10px}.portraits button{flex-direction:column;gap:0;font-size:17px;padding-bottom:10px}
+ .portraits span{width:100%;aspect-ratio:1.35;margin-bottom:6px}.portraits img{width:195%;top:-10%}
+ .portraits button:nth-child(6) img{top:-18%}
+ .arena{height:clamp(290px,83vw,470px)}.left:after{background:linear-gradient(0deg,#1a1411 0%,#170d0633 38%,#27191155 70%,#150b07bb),radial-gradient(ellipse,#ffc98f20,transparent 58%,#200e0799)}
+ .profile h3{font-size:44px}.description,.advice{min-height:0}.gear{justify-content:flex-start;gap:10px 24px}.swatches{margin-left:34px}.moves{padding:2px 0 8px!important}
+}
+@media(max-width:540px){
+ .picks{width:94%}.picks .row{padding:0 4px}.picks .row a{font-size:13px}.picks .row h2{font-size:clamp(24px,7vw,36px)}
+ .portraits{gap:4px;margin:8px 0}.portraits button{font-size:clamp(12px,3.52vw,17px);padding-bottom:7px;letter-spacing:-.03em}
+ .portraits span{aspect-ratio:1.1}.portraits img{width:219%}
+ .arena>button:not(.start3d){height:48px;width:38px;font-size:34px}.back{left:2px}.forward{right:2px}
+ .turnhint{font-size:12px;top:14px;left:10px}.tools{right:3px;top:3px}.tools button{min-width:38px;font-size:19px}
+ .profile{padding:12px 14px 16px}.profile h3{font-size:39px}.description,.advice{font-size:15px;margin:6px 0 12px}
+ .poses button{min-width:0;font-size:14px;padding:0 12px}
+ .gear{padding-top:12px;gap:8px 12px}.gear div{font-size:13px;gap:6px}.palette{padding-top:9px}
+ .gear img,.ringname img{width:30px;height:30px}.swatches{margin:4px auto 0;justify-content:space-between;gap:0}
+ .builds{padding-top:12px;margin-top:9px}.builds button{font-size:14px}
+}
+.classlinks{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#makecard{min-height:44px;border:1px solid #937449;padding:0 12px;border-radius:5px;font-size:15px}
+#carddialog{width:min(92vw,490px);padding:14px 18px 18px}
+#previewcard{display:block;width:100%;max-height:65dvh;object-fit:contain;margin:10px 0}
+#savecard{justify-content:center;background:var(--gold);border-radius:4px;color:var(--base)}
+#savecard:after{content:none}
+@media(max-width:480px){.classlinks{font-size:14px}#makecard{font-size:14px;padding:0 9px}}
+
+.gear .armor{flex-basis:100%}
+@media(min-width:1100px), (min-width:490px) and (max-width:900px){
+ .gear{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+ .gear .armor{grid-row:1;grid-column:1}
+ .gear .weapon{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:489px){
+ .gear{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .gear .armor{grid-row:1;grid-column:1}
+ .gear .weapon{grid-row:2;grid-column:1/-1}
+ .gear div{line-height:1.25}
+}
+
+.portraits button:nth-child(n) img{width:200%;left:50%;top:0;transform:translateX(-50%)}
+.arena.captured{height:auto;aspect-ratio:81/55;overflow:hidden;background:#130f0c}
+.arena.captured .base,.arena.captured #model{display:none}
+.arena.captured .poster,.arena .ingame{position:absolute;inset:0;margin:0;width:100%;height:100%;max-height:none;object-fit:cover;aspect-ratio:auto}
+.arena .ingame{opacity:0;pointer-events:none}
+.arena.captured .ingame.visible{opacity:1}
+.arena.captured .turnhint{padding:4px 9px;background:#160e08bb;border-radius:4px}
+.capture-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px 6px}
+.capture-actions button{min-height:44px;border:1px solid #96754d;padding:0 12px;border-radius:4px;font-size:15px;background:#1c140f}
+.capture-actions #clientplay{color:#120d08;background:var(--gold)}
+.left:has(.captured){background:#160f0b;justify-content:center;display:flex;flex-direction:column}
+.left:has(.captured):before,.left:has(.captured):after{display:none}
+.showcase:has(.captured) .weapon{grid-column:1}
+@media(max-width:540px){
+ .capture-actions button{font-size:14px;padding:0 9px}
+ .arena.captured .turnhint{font-size:11px;left:5px;top:5px}
+ .portraits button:nth-child(n) img{width:240%}
+ .showcase:has(.captured) .weapon{grid-column:1}
+}
