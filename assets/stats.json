@@ -208,7 +208,7 @@
    "date": "2026-12-12",
    "new_players": 496,
    "players": 6892,
-   "new_characters": 937
+   "new_characters": 936
   },
   {
    "date": "2026-12-13",
@@ -232,7 +232,7 @@
    "date": "2026-12-16",
    "new_players": 645,
    "players": 7439,
-   "new_characters": 1013
+   "new_characters": 1012
   },
   {
    "date": "2026-12-17",
@@ -244,7 +244,7 @@
    "date": "2026-12-18",
    "new_players": 659,
    "players": 7620,
-   "new_characters": 1047
+   "new_characters": 1046
   },
   {
    "date": "2026-12-19",
@@ -280,7 +280,7 @@
    "date": "2026-12-24",
    "new_players": 633,
    "players": 8205,
-   "new_characters": 923
+   "new_characters": 922
   },
   {
    "date": "2026-12-25",
@@ -298,7 +298,7 @@
    "date": "2026-12-27",
    "new_players": 1057,
    "players": 9793,
-   "new_characters": 1786
+   "new_characters": 1784
   },
   {
    "date": "2026-12-28",
@@ -310,49 +310,49 @@
  "classes": [
   {
    "name": "Extreme",
-   "count": 12989
+   "count": 12996
   },
   {
    "name": "Archer",
-   "count": 6201
+   "count": 6208
   },
   {
    "name": "Swordsman",
-   "count": 4756
+   "count": 4761
   },
   {
    "name": "Gunner",
-   "count": 4673
+   "count": 4677
   },
   {
    "name": "Brawler",
-   "count": 3796
+   "count": 3797
   },
   {
    "name": "Shaman",
-   "count": 2683
+   "count": 2686
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 13010
+   "count": 13019
   },
   {
    "name": "Mystic Peak",
-   "count": 11365
+   "count": 11380
   },
   {
    "name": "Phoenix",
-   "count": 10723
+   "count": 10726
   }
  ],
- "updated": "2026-12-29T02:20:09+08:00",
- "testers": 35912,
- "characters": 35097,
+ "updated": "2026-12-29T03:20:09+08:00",
+ "testers": 35926,
+ "characters": 35125,
  "today": {
   "date": "2026-12-29",
-  "new_players": 83,
-  "players": 2479
+  "new_players": 97,
+  "players": 2898
  }
 }
