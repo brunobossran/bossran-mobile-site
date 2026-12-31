@@ -160,7 +160,7 @@
    "date": "2026-12-04",
    "new_players": 1043,
    "players": 5493,
-   "new_characters": 5028
+   "new_characters": 5026
   },
   {
    "date": "2026-12-05",
@@ -268,7 +268,7 @@
    "date": "2026-12-22",
    "new_players": 812,
    "players": 8405,
-   "new_characters": 1286
+   "new_characters": 1285
   },
   {
    "date": "2026-12-23",
@@ -286,19 +286,19 @@
    "date": "2026-12-25",
    "new_players": 707,
    "players": 8732,
-   "new_characters": 1163
+   "new_characters": 1162
   },
   {
    "date": "2026-12-26",
    "new_players": 749,
    "players": 9032,
-   "new_characters": 1231
+   "new_characters": 1230
   },
   {
    "date": "2026-12-27",
    "new_players": 1057,
    "players": 9793,
-   "new_characters": 1651
+   "new_characters": 1648
   },
   {
    "date": "2026-12-28",
@@ -310,61 +310,61 @@
    "date": "2026-12-29",
    "new_players": 849,
    "players": 10141,
-   "new_characters": 1533
+   "new_characters": 1531
   },
   {
    "date": "2026-12-30",
    "new_players": 736,
    "players": 10125,
-   "new_characters": 1452
+   "new_characters": 1451
   }
  ],
  "classes": [
   {
    "name": "Extreme",
-   "count": 13873
+   "count": 13892
   },
   {
    "name": "Archer",
-   "count": 6737
+   "count": 6747
   },
   {
    "name": "Swordsman",
-   "count": 5154
+   "count": 5160
   },
   {
    "name": "Gunner",
-   "count": 5089
+   "count": 5102
   },
   {
    "name": "Brawler",
-   "count": 4146
+   "count": 4151
   },
   {
    "name": "Shaman",
-   "count": 2912
+   "count": 2916
   }
  ],
  "schools": [
   {
    "name": "Sacred Gate",
-   "count": 14007
+   "count": 14029
   },
   {
    "name": "Mystic Peak",
-   "count": 12330
+   "count": 12349
   },
   {
    "name": "Phoenix",
-   "count": 11574
+   "count": 11590
   }
  ],
- "updated": "2026-12-31T14:20:09+08:00",
- "testers": 37774,
- "characters": 37911,
+ "updated": "2026-12-31T15:20:09+08:00",
+ "testers": 37806,
+ "characters": 37966,
  "today": {
   "date": "2026-12-31",
-  "new_players": 360,
-  "players": 8039
+  "new_players": 392,
+  "players": 8305
  }
 }
